@@ -216,21 +216,6 @@ html.night .main-content.article .highlight .mi, html.night .main-content.articl
 .search-page .card-content { padding-top: .2rem; }
 
 
-/* 强制暗色代码块（主题 post.min.css 的浅色底优先级更高） */
-html.night .main-content.article .highlight,
-html.night .main-content.article .highlight pre,
-html.night .main-content.article .highlight code,
-html.night .main-content.article pre,
-html.night .main-content.article code {
-  background-color: #1b1e28 !important;
-  color: #d7dae0 !important;
-}
-html.light .main-content.article .highlight,
-html.light .main-content.article .highlight pre,
-html.light .main-content.article .highlight code {
-  background-color: #f7f8fa !important;
-  color: #24292f !important;
-}
 /* 页脚徽章 */
 .footer-badges { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; justify-content: center; }
 .footer-badges img { display: block; }
