@@ -156,6 +156,27 @@
     });
   })();
 
+  /* ---------- 目录点击跳转（捕获阶段，抢在主题脚本之前） ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.toc-content a[href^="#"], .main-content a[href^="#"]');
+    if (!a) return;
+    var raw = a.getAttribute('href');
+    if (!raw || raw === '#') return;
+    var id = raw.slice(1);
+    var el = document.getElementById(id) || document.getElementById(decodeURIComponent(id));
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    // 用原生 hash 导航（浏览器按 scroll-padding-top 自动留出固定导航高度）
+    try {
+      window.location.hash = raw;
+    } catch (err) {
+      el.scrollIntoView({ block: 'start' });
+    }
+    document.querySelectorAll('.toc-content a').forEach(function (x) { x.classList.remove('active'); });
+    a.classList.add('active');
+  }, true);
+
   /* ---------- 目录滚动高亮 ---------- */
   (function () {
     var toc = document.querySelector('.toc-content');

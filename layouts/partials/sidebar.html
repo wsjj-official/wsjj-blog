@@ -13,6 +13,22 @@
     {{- if eq $type "toc" }}
     <div class="card-title"><i class="card-title-label ri-book-2-line"></i><span>目录</span></div>
     <div class="card-content toc-content">{{ if and $page.IsPage (gt (len $page.TableOfContents) 60) }}{{ $page.TableOfContents }}{{ end }}</div>
+    <script>/* toc-jump-inline */
+      (function () {
+        var box = document.querySelector('.toc-content');
+        if (!box || box.dataset.bound) return;
+        box.dataset.bound = '1';
+        // 不拦截默认行为：让浏览器自己完成 #锚点 跳转（配合 html{scroll-padding-top} 避开固定导航），
+        // 只挡住主题那边的 hash 处理，避免它 preventDefault 后又不滚动。
+        box.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a) return;
+          e.stopPropagation();
+          box.querySelectorAll('a').forEach(function (x) { x.classList.remove('active'); });
+          a.classList.add('active');
+        }, true);
+      })();
+    </script>
 
     {{- else if eq $type "profile" }}
     <div class="card-content">
