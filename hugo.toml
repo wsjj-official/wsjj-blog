@@ -65,6 +65,8 @@ buildFuture = true
   author = '网笙久久'
   bio = '一件事情是幸福还是不幸，关键是你怎么去看。'
   # 作者头像：放在 assets/images/ 下，构建时自动缩到 176px（原图 1200x1200，666KB 太大）
+  # 页脚访问统计（busuanzi）
+  stats = true
   avatar = 'images/touxiang.png'
   logo = 'https://cos.wsjj.top/halo/logo3.png'
   # 浏览器标签图标（touxiang.png，构建时自动缩成 32/64/192/180）
@@ -84,6 +86,8 @@ buildFuture = true
     region = ''
     # 客户端脚本自托管（static/js/twikoo.all.min.js），国内不依赖 jsdelivr
     jsUrl = 'js/twikoo.all.min.js'
+    # 历史评论已经导入 Twikoo，默认不再重复显示静态块；想加回来改 true
+    showStaticComments = false
     lang = 'zh-CN'
 
   # 随机音乐播放器：沿用旧站 Dream2 Plus 的「音乐模块」配置

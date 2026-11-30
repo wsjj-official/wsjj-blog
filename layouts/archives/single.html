@@ -1,4 +1,4 @@
-{{ define "main" }}
+﻿{{ define "main" }}
 <article class="container article-layout">
   <div class="article-main">
     <header class="article-head card">
@@ -51,7 +51,7 @@
       <a class="back-archives" href="{{ "/archives/" | relURL }}">← 返回文章归档</a>
     </div>
 
-    {{ partial "comments-list.html" . }}
+    {{- if site.Params.twikoo.showStaticComments }}{{ partial "comments-list.html" . }}{{ end }}
 
     {{- if and site.Params.twikoo.enable site.Params.twikoo.envId }}
     {{ partial "comments.html" . }}

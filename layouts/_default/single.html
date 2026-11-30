@@ -1,4 +1,4 @@
-{{ define "main" }}
+﻿{{ define "main" }}
 <div class="container page-layout">
   <article class="article-main">
     <header class="article-head card">
@@ -8,7 +8,7 @@
     <div class="post-content card">
       {{ .Content }}
     </div>
-    {{ partial "comments-list.html" . }}
+    {{- if site.Params.twikoo.showStaticComments }}{{ partial "comments-list.html" . }}{{ end }}
     {{- if and site.Params.twikoo.enable site.Params.twikoo.envId }}
     {{ partial "comments.html" . }}
     {{- end }}

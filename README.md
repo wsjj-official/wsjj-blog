@@ -372,7 +372,10 @@ docker update --restart unless-stopped twikoo
 
 - `path` 用**完整地址**分组：`window.location.origin + pathname`（`https://www.wsjj.top/archives/5`）。
   同一个 Twikoo 实例还给 `sbmihoyo.com` 用时，两边即使都有 `/archives/5` 也不会串评论；
-- 旧站留下的 21 条评论挂在 `path="/"` 上，新方案下不会再出现在任何页面（它们已经以静态「历史评论」的形式展示在文章页）；
+- **旧站 Halo 的 114 条评论（65 条评论 + 49 条回复）已经通过 Twikoo 接口导入**，`url` 统一为
+  `https://www.wsjj.top/archives/<slug>`，`created` 保留原始时间，博主回复带 `wsjj-blog@qq.com` 所以显示「站长」标签；
+- 导入后静态「历史评论」块默认关闭（`[params.twikoo] showStaticComments = false`），想同时显示改 `true`；
+- 另外那 21 条挂在 `path="/"` 上的评论是 **sbmihoyo.com** 的（内容都在聊米哈游），跟本站无关，保留原样不动；
 - 历史评论（Halo 导出的）仍以静态块显示在 Twikoo 上方，标题是「历史评论」，新的在「发表评论」；
 - openresty 那边把 `Access-Control-Allow-Origin` 回显成请求来源，所以 http://localhost 也能本地联调；
   想收紧的话可以在反代里改成白名单（只放 `https://www.wsjj.top`）。
@@ -386,3 +389,18 @@ docker update --restart unless-stopped twikoo
 - 匹配规则：按空格分词，要求**每个词都命中**（标题/标签/分类/正文），标题命中权重最高，最多显示 12 条，命中词高亮。
 
 想换索引字段：改 `layouts/index.json`；想改样式：`.search-*` 那一段 CSS。
+
+## 十二、页脚访问统计
+
+`[params] stats = true` 控制开关，页脚显示：
+
+```
+总访问 N 次 · 访客 N 人 · 本页阅读 N 次
+```
+
+用的还是旧站那套 **busuanzi**（不蒜子）：`https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js`，
+数值按域名统计，域名还是 `www.wsjj.top`，所以会接着旧站的累计数往下走，不会从 0 开始。
+脚本 3 秒内没拿到数据就保持隐藏，不会在页脚留一排 `0`。
+
+> 本地 `hugo server` 下看到的是 `localhost` 这个公共计数器（数字很大），以线上为准。
+> 想要更准的自建统计（UV/PV/来源）可以换 Umami / Plausible，需要单独部署，这里先用零依赖的方案。
