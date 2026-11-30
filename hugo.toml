@@ -48,6 +48,8 @@ buildFuture = true
     # 代码高亮走 CSS 类，主题文件在 static/css/syntax.css
     noClasses = false
     codeFences = true
+    # 没写语言的代码块也尝试推断语言，否则 Hugo 只输出裸 <pre>，完全不上色
+    guessSyntax = true
     lineNos = false
     style = 'monokai'
   [markup.tableOfContents]

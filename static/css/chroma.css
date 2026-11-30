@@ -4,7 +4,9 @@
    =================================================================== */
 
 /* 行内代码 */
-.main-content.article code:not([class*="language"]):not(.hljs) {
+.main-content.article p code:not([class*="language"]):not(.hljs),
+.main-content.article li code:not([class*="language"]):not(.hljs),
+.main-content.article blockquote code:not([class*="language"]):not(.hljs) {
   background: rgba(127, 127, 127, .16) !important;
   color: var(--theme) !important;
   padding: .12em .4em !important;
