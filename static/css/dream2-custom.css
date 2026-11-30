@@ -339,3 +339,40 @@ html:not(.night) #twikoo .el-textarea__inner { background: #ffffff !important; }
   height: 32px; line-height: 1;
 }
 #twikoo .tk-row.actions { align-items: center; }
+
+
+/* 评论区按钮排布：表情/markdown 靠左，预览/发送靠右（Twikoo 原生布局） */
+#twikoo .tk-row.actions {
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: .45rem;
+}
+#twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
+#twikoo .tk-row.actions > .tk-send { margin-left: 0 !important; }
+#twikoo .tk-row-actions-start { margin-right: 0 !important; }
+#twikoo .tk-row.actions .tk-submit-action-icon { display: inline-flex; align-items: center; }
+#twikoo .tk-row.actions .el-button { height: 30px; padding: 0 12px; }
+
+
+/* 评论区按钮排布（强制整行宽度后，预览/发送才能靠右） intentional-row-width */
+#twikoo .tk-row.actions {
+  display: flex !important;
+  width: 100% !important;
+  flex: 1 0 100% !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: .45rem;
+}
+#twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
+#twikoo .tk-row.actions > .tk-send,
+#twikoo .tk-row.actions > .tk-turnstile-container { margin-left: 0 !important; }
+
+
+/* 表情组保持自身宽度，空格由预览按钮的 auto 外边距吸收 start-group-auto */
+#twikoo .tk-row.actions > .tk-row-actions-start {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin-right: 0 !important;
+}
