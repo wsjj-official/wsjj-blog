@@ -370,7 +370,9 @@ docker update --restart unless-stopped twikoo
   jsUrl = 'js/twikoo.all.min.js'   # 客户端自托管，不依赖 jsdelivr
 ```
 
-- `path` 用 `window.location.pathname` 去掉结尾斜杠（`/archives/5/` → `/archives/5`），与旧站路径一致；
+- `path` 用**完整地址**分组：`window.location.origin + pathname`（`https://www.wsjj.top/archives/5`）。
+  同一个 Twikoo 实例还给 `sbmihoyo.com` 用时，两边即使都有 `/archives/5` 也不会串评论；
+- 旧站留下的 21 条评论挂在 `path="/"` 上，新方案下不会再出现在任何页面（它们已经以静态「历史评论」的形式展示在文章页）；
 - 历史评论（Halo 导出的）仍以静态块显示在 Twikoo 上方，标题是「历史评论」，新的在「发表评论」；
 - openresty 那边把 `Access-Control-Allow-Origin` 回显成请求来源，所以 http://localhost 也能本地联调；
   想收紧的话可以在反代里改成白名单（只放 `https://www.wsjj.top`）。

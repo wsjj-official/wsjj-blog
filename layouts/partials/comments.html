@@ -23,11 +23,14 @@
         return;
       }
       done = true;
+      // 评论按「完整地址」分组：https://www.wsjj.top/archives/15
+      // 这样同一个 Twikoo 实例被多个站点共用时，各站同路径的文章不会串评论
+      // （例如 sbmihoyo.com 和 www.wsjj.top 都有 /archives/15 也不会互相看到）
+      var path = window.location.origin + (window.location.pathname.replace(/\/+$/, '') || '/');
       var cfg = {
         envId: envId,
         el: '#tcomment',
-        // 去掉结尾斜杠，和旧站 /archives/5 这种路径保持一致
-        path: (window.location.pathname.replace(/\/+$/, '') || '/')
+        path: path
       };
       if (region) cfg.region = region;
       try {
