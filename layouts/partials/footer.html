@@ -42,6 +42,9 @@
     (function () {
       var box = document.getElementById('footer-stats');
       if (!box) return;
+      // 本地预览时 busuanzi 返回的是 localhost 公共计数器，数字没意义就不显示
+      var isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
+      if (isLocal) return;
       function show() {
         var pv = document.getElementById('busuanzi_value_site_pv');
         if (pv && pv.textContent && pv.textContent !== '0' && pv.textContent !== '-') box.hidden = false;

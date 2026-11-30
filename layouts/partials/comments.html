@@ -3,6 +3,7 @@
 {{- if not (hasPrefix $js "http") }}{{ $js = $js | relURL }}{{ end -}}
 <div class="comments card" id="comments"
      data-env="{{ $t.envId }}"
+     data-path-origin="{{ $t.pathOrigin }}"
      {{- with $t.region }} data-region="{{ . }}"{{ end }}>
   <h2 class="comments-title">发表评论</h2>
   <div id="tcomment"></div>
@@ -24,14 +25,11 @@
       }
       done = true;
       // 评论按「完整地址」分组：https://www.wsjj.top/archives/15
-      // 这样同一个 Twikoo 实例被多个站点共用时，各站同路径的文章不会串评论
-      // （例如 sbmihoyo.com 和 www.wsjj.top 都有 /archives/15 也不会互相看到）
-      var path = window.location.origin + (window.location.pathname.replace(/\/+$/, '') || '/');
-      var cfg = {
-        envId: envId,
-        el: '#tcomment',
-        path: path
-      };
+      // 同一 Twikoo 被多个站点共用时，各站同路径的文章不会串评论；
+      // 本地预览想对齐线上评论，把 [params.twikoo] pathOrigin 填成 https://www.wsjj.top 即可。
+      var origin = box.getAttribute('data-path-origin') || window.location.origin;
+      var path = origin + (window.location.pathname.replace(/\/+$/, '') || '/');
+      var cfg = { envId: envId, el: '#tcomment', path: path };
       if (region) cfg.region = region;
       try {
         window.twikoo.init(cfg);

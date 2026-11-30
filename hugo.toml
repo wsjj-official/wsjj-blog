@@ -86,6 +86,8 @@ buildFuture = true
     region = ''
     # 客户端脚本自托管（static/js/twikoo.all.min.js），国内不依赖 jsdelivr
     jsUrl = 'js/twikoo.all.min.js'
+    # 评论分组用的域名前缀；留空=用当前域名。本地预览想看线上评论时填 'https://www.wsjj.top'
+    pathOrigin = ''
     # 历史评论已经导入 Twikoo，默认不再重复显示静态块；想加回来改 true
     showStaticComments = false
     lang = 'zh-CN'
