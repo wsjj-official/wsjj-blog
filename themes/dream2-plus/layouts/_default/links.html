@@ -20,4 +20,13 @@
 </div>
 {{- end }}
 {{- with .Content }}<div class="card widget">{{ . }}</div>{{ end }}
+
+{{- /* 友链页也开评论，方便交换友链 */}}
+{{- if (site.Params.twikoo.enable | default false) }}
+<div class="friends-comments-note card tips">
+  <i class="ri-chat-smile-2-line"></i>
+  想交换友链？在下面留言，附上<b>站点名称、地址、头像/Logo 和一句话介绍</b>，我会尽快加上。
+</div>
+{{ partial "comments.html" . }}
+{{- end }}
 {{ end }}
