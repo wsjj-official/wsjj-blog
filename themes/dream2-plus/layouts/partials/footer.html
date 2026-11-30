@@ -42,12 +42,7 @@
         </div>
       </li>
       <li class="footer-badges">
-        <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
-          <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
-        </a>
-        <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
-          <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
-        </a>
+        {{- with site.Params.footer_badges }}{{ . | safeHTML }}{{ end }}
       </li>
     </ul>
   </div>

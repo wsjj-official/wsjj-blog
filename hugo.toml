@@ -70,6 +70,15 @@ buildFuture = true
   # 作者头像：放在 assets/images/ 下，构建时自动缩到 176px（原图 1200x1200，666KB 太大）
   # 页脚访问统计（busuanzi）
   stats = true
+  # 页脚徽章（随站点而异，主题仓库里是占位示例）
+  footer_badges = '''
+        <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
+          <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
+        </a>
+        <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
+          <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
+        </a>
+  '''
   avatar = 'images/touxiang.png'
   logo = 'https://cos.wsjj.top/halo/logo3.png'
   # 浏览器标签图标（touxiang.png，构建时自动缩成 32/64/192/180）
