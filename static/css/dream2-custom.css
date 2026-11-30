@@ -281,125 +281,77 @@ html.night #twikoo textarea, html.night #twikoo input { background: #232734 !imp
 /* Live2D 与页脚不重叠 */
 #waifu { z-index: 90; }
 
-/* ---------- 评论区布局修正（Twikoo 的 .tk-row 左侧缩进导致按钮被裁） ---------- */
-#twikoo .tk-row,
-#twikoo .tk-row.actions,
-#twikoo .tk-submit .tk-row {
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-  flex-wrap: wrap;
-  max-width: 100% !important;
-}
-#twikoo .tk-row.actions { justify-content: flex-end; gap: .45rem; }
-#twikoo .tk-submit { overflow: visible !important; padding: .2rem 0 .4rem; }
-#twikoo .tk-comment { margin-left: 0 !important; }
-#twikoo .tk-avatar { flex: 0 0 auto; }
-#twikoo .el-textarea__inner { max-width: 100% !important; box-sizing: border-box; }
-#twikoo .tk-send-btn, #twikoo .el-button--primary { flex: 0 0 auto; }
 
-/* ---------- 代码块复制按钮：卡片右上角 ---------- */
-.main-content.article .highlight { position: relative; }
-.main-content.article .highlight > .copy-code {
-  position: absolute; top: 8px; right: 8px; opacity: 0;
-  padding: 2px 9px; border-radius: 6px; font-size: 11.5px; cursor: pointer;
-  transition: opacity .18s ease;
-}
-.main-content.article .highlight:hover > .copy-code { opacity: 1; }
+/* ================= Twikoo 评论（干净布局） ================= */
+#twikoo { width: 100%; box-sizing: border-box; color: inherit; }
+#twikoo .tk-comments-title, #twikoo .tk-nick, #twikoo .tk-content { color: inherit !important; }
+#twikoo .tk-comment { border-bottom: 1px solid rgba(127,127,127,.14) !important; padding: .7rem 0 !important; }
 
-
-/* 评论区零偏移：Twikoo 用 margin-left 给头像留位，窄栏时会把发送按钮挤出卡片 */
-#twikoo .tk-submit,
-#twikoo .tk-submit > *,
-#twikoo .tk-row-actions-start,
-#twikoo .tk-row.actions,
-#twikoo .tk-comments > .tk-submit { margin-left: 0 !important; padding-left: 0 !important; }
-#twikoo .tk-submit { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; width: 100%; }
-#twikoo .tk-submit > .tk-avatar { flex: 0 0 auto; margin-right: .6rem; }
-#twikoo .tk-submit > div:not(.tk-avatar) { flex: 1 1 auto; min-width: 0; }
-
-
-/* 评论输入框可见边框 + 去掉多余色块 */
-#twikoo .tk-input .el-textarea__inner,
-#twikoo .el-textarea__inner {
-  border: 1px solid rgba(127,127,127,.3) !important;
-  border-radius: 8px !important;
-  min-height: 92px;
-  padding: .6rem .8rem !important;
-}
-html.night #twikoo .el-textarea__inner { background: #232734 !important; }
-html:not(.night) #twikoo .el-textarea__inner { background: #ffffff !important; }
-#twikoo .tk-turnstile-container,
-#twikoo .tk-turnstile,
-#twikoo .tk-turnstile-container:empty { display: none !important; background: transparent !important; }
-#twikoo .tk-send-btn.el-button--primary,
-#twikoo .el-button--primary.tk-send {
-  background: var(--theme) !important;
-  border-color: var(--theme) !important;
-  color: #fff !important;
-  height: 32px; line-height: 1;
-}
-#twikoo .tk-row.actions { align-items: center; }
-
-
-/* 评论区按钮排布：表情/markdown 靠左，预览/发送靠右（Twikoo 原生布局） */
-#twikoo .tk-row.actions {
-  justify-content: flex-start !important;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  gap: .45rem;
-}
-#twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
-#twikoo .tk-row.actions > .tk-send { margin-left: 0 !important; }
-#twikoo .tk-row-actions-start { margin-right: 0 !important; }
-#twikoo .tk-row.actions .tk-submit-action-icon { display: inline-flex; align-items: center; }
-#twikoo .tk-row.actions .el-button { height: 30px; padding: 0 12px; }
-
-
-/* 评论区按钮排布（强制整行宽度后，预览/发送才能靠右） intentional-row-width */
-#twikoo .tk-row.actions {
-  display: flex !important;
-  width: 100% !important;
-  flex: 1 0 100% !important;
-  justify-content: flex-start !important;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  gap: .45rem;
-}
-#twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
-#twikoo .tk-row.actions > .tk-send,
-#twikoo .tk-row.actions > .tk-turnstile-container { margin-left: 0 !important; }
-
-
-/* 表情组保持自身宽度，空格由预览按钮的 auto 外边距吸收 start-group-auto */
-#twikoo .tk-row.actions > .tk-row-actions-start {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  margin-right: 0 !important;
-}
-
-
-/* 发送按钮右侧留白，避免贴边被卡片圆角裁掉 发送按钮右侧留白 */
-#twikoo .tk-row.actions { padding-right: .75rem !important; }
-#twikoo .tk-row.actions > .tk-send { margin-right: 0 !important; }
-
-
-/* 评论提交区改用块级布局，避免 flex 宽度叠加把发送按钮顶出卡片 comment-block-layout */
+/* 提交区：头像左浮动，其余内容统一内缩 52px，左右都不越界 */
 #twikoo .tk-submit { display: block !important; width: 100%; box-sizing: border-box; }
-#twikoo .tk-submit > .tk-avatar { float: left; margin: 0 .6rem 0 0; }
-#twikoo .tk-row.actions {
-  width: auto !important;
-  flex: 0 1 auto !important;
-  display: flex !important;
-  justify-content: flex-start !important;
-  flex-wrap: wrap !important;
-  padding-right: .4rem !important;
+#twikoo .tk-submit > .tk-avatar { float: left; margin: 0 .55rem 0 0; }
+#twikoo .tk-submit > div:not(.tk-avatar) {
+  margin-left: 0 !important;
+  padding-left: 52px !important;
+  padding-right: .35rem !important;
+  box-sizing: border-box;
+  width: 100% !important;
 }
+#twikoo .tk-submit::after { content: ""; display: block; clear: both; }
+
+/* 输入框（整体缩小一档） */
+#twikoo .tk-row { margin: 0 !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: .35rem; max-width: 100%; }
+#twikoo .tk-meta-input { margin: 0 0 .35rem; gap: .35rem; }
+#twikoo .tk-meta-input .el-input__inner,
+#twikoo .tk-meta-input .el-input { height: 32px; line-height: 32px; font-size: 13px; }
+#twikoo .el-input__inner, #twikoo .el-textarea__inner {
+  border: 1px solid rgba(127,127,127,.3) !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 13px;
+}
+html:not(.night) #twikoo .el-textarea__inner,
+html:not(.night) #twikoo .el-input__inner { background: rgba(255,255,255,.04) !important; }
+html.night #twikoo .el-textarea__inner,
+html.night #twikoo .el-input__inner { background: rgba(255,255,255,.03) !important; }
+#twikoo .el-textarea__inner { min-height: 78px !important; padding: .5rem .7rem !important; }
+
+/* 操作行：表情/摘要靠左，预览/发送靠右 */
+#twikoo .tk-row.actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: .4rem;
+  width: 100% !important;
+  padding: .35rem 0 0 !important;
+  box-sizing: border-box;
+}
+#twikoo .tk-row-actions-start { flex: 0 0 auto !important; margin: 0 !important; }
+#twikoo .tk-preview { margin-left: auto !important; }
+#twikoo .tk-send { margin-left: 0 !important; }
+#twikoo .tk-row.actions .el-button { height: 28px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+#twikoo .tk-send.el-button--primary { background: var(--theme) !important; border-color: var(--theme) !important; color: #fff !important; }
+#twikoo .tk-turnstile-container, #twikoo .tk-turnstile { display: none !important; }
+#twikoo .tk-submit-action-icon { display: inline-flex; align-items: center; }
+
+
+/* 字数计数（Element 的 show-word-limit）会压住预览/发送，缩到右上角小字 字数计数与按钮重叠 */
+#twikoo .el-input__count,
+#twikoo .tk-word-count {
+  position: static !important;
+  margin-left: .35rem;
+  font-size: 11px;
+  opacity: .55;
+  background: transparent !important;
+}
+#twikoo .tk-row.actions { padding-right: .2rem !important; }
 #twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
-#twikoo .tk-row.actions > .tk-send { margin-left: .5rem !important; }
-#twikoo .tk-input { clear: both; }
+#twikoo .tk-row.actions > .el-input__count { order: 3; }
+#twikoo .tk-row.actions > .tk-send { order: 4; }
 
 
-/* 去掉额外左偏移，确保发送按钮不越界 no-margin-shift */
-#twikoo .tk-submit > div:not(.tk-avatar) { margin-left: 0 !important; }
-#twikoo .tk-input { overflow: visible !important; }
-#twikoo .tk-row.actions { box-sizing: border-box; }
+/* 评论卡内容区留出右侧内边距，避免按钮贴边被圆角裁掉 评论卡片内边距 */
+.comments .card-content { padding: .4rem 1.1rem .8rem 0 !important; }
+#twikoo .tk-row.actions { padding-right: .55rem !important; }
+#twikoo .tk-row.actions > .tk-send { flex: 0 0 auto; }
