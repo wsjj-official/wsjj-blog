@@ -376,3 +376,8 @@ html:not(.night) #twikoo .el-textarea__inner { background: #ffffff !important; }
   width: auto !important;
   margin-right: 0 !important;
 }
+
+
+/* 发送按钮右侧留白，避免贴边被卡片圆角裁掉 发送按钮右侧留白 */
+#twikoo .tk-row.actions { padding-right: .75rem !important; }
+#twikoo .tk-row.actions > .tk-send { margin-right: 0 !important; }
