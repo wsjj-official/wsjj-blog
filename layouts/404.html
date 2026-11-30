@@ -1,7 +1,18 @@
 {{ define "main" }}
-<div class="card archive-head error-page">
-  <h1 class="error-code">404</h1>
-  <p class="error-desc">页面走丢了…要不回首页看看？</p>
-  <p><a class="button is-link is-rounded" href="{{ "/" | relURL }}">返回首页</a></p>
+<div class="card error-page">
+  <div class="error-inner">
+    <div class="error-code">404</div>
+    <h1 class="error-title">这页好像被丢掉了…</h1>
+    <p class="error-desc">{{ with .Params.description }}{{ . }}{{ else }}你要找的文章可能已经改名、被删掉，或者链接少打了一个字符。{{ end }}</p>
+    <form class="error-search" onsubmit="return false;">
+      <input id="search-input" class="input" type="search" placeholder="试试搜索：awk、Kubernetes、Nginx…" autocomplete="off">
+    </form>
+    <div id="search-results" class="error-results"></div>
+    <div class="error-actions">
+      <a class="button is-link is-rounded" href="{{ "/" | relURL }}">返回首页</a>
+      <a class="button is-light is-rounded" href="{{ "/archives/" | relURL }}">浏览全部文章</a>
+    </div>
+  </div>
 </div>
+<script src="/js/searchpage.js" defer></script>
 {{ end }}

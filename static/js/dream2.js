@@ -243,10 +243,11 @@
   var slideIcon = document.querySelector('.navbar-slideicon');
   var mask = document.querySelector('.navbar-mask');
   var slideout = document.querySelector('.navbar-slideout');
-  function closeSlide() { if (slideout) slideout.classList.remove('open'); if (mask) mask.classList.remove('open'); }
+  function closeSlide() { if (slideout) slideout.classList.remove('open'); if (mask) mask.classList.remove('open'); document.body.classList.remove('nav-open'); }
   if (slideIcon) slideIcon.addEventListener('click', function () {
-    if (slideout) slideout.classList.toggle('open');
-    if (mask) mask.classList.toggle('open');
+    var opened = slideout ? slideout.classList.toggle('open') : false;
+    if (mask) mask.classList.toggle('open', opened);
+    document.body.classList.toggle('nav-open', opened);
   });
   if (mask) mask.addEventListener('click', closeSlide);
 

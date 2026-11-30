@@ -45,6 +45,19 @@
     <a class="share-item" data-share="copy" href="javascript:;" title="复制链接"><i class="ri-link"></i>复制链接</a>
   </div>
 </div>
+{{- with site.Params.donate }}
+{{- if or .wechat .alipay }}
+<div class="card donate-card">
+  <div class="card-title"><i class="card-title-label ri-heart-3-line"></i><span>赞赏作者</span></div>
+  <div class="card-content">
+    <div class="donate-body">
+      {{- with .wechat }}<div class="qr-item"><img src="{{ . }}" alt="微信收款码"><div>微信</div></div>{{ end }}
+      {{- with .alipay }}<div class="qr-item"><img src="{{ . }}" alt="支付宝收款码"><div>支付宝</div></div>{{ end }}
+    </div>
+  </div>
+</div>
+{{- end }}
+{{- end }}
 <div class="card post-nav">
   <div class="post-nav-item prev">
     {{- with .PrevInSection }}<span>上一篇</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span>上一篇</span><span>没有了</span>{{ end }}

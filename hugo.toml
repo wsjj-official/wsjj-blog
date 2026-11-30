@@ -124,7 +124,7 @@ buildFuture = true
   #   旧站：modelId=1 / modelTexturesId=53（api 1 基）-> 本站 modelId=0 / 索引 52（0 基）
   [params.live2d]
     enable = true
-    cdnPath = 'live2d/models/'
+    cdnPath = '/live2d/models/'
     modelId = 0
     modelTexturesId = 52
     # 右侧小工具：小游戏 / 换模型 / 换衣服 / 截图 / 关于 / 关掉
