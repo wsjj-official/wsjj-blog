@@ -4,6 +4,7 @@
 #        /categories/<slug>、/tags/<slug>），保护搜索引擎已有收录。
 # ============================================================================
 
+theme = 'dream2-plus'
 baseURL = 'https://www.wsjj.top/'
 title = '网笙久久的博客'
 locale = 'zh-cn'
