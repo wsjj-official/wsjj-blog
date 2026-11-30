@@ -799,12 +799,12 @@ html[data-theme="dark"] #waifu-tool svg { fill: var(--text-soft); }
 html[data-theme="light"] .post-content pre,
 html[data-theme="light"] .post-content .highlight,
 html[data-theme="light"] .post-content .chroma {
-  background: #f6f8fa !important;
-  color: #24292f !important;
+  background: #ffffff !important;
+  color: #000000 !important;
 }
 html[data-theme="light"] .post-content pre code {
   background: transparent !important;
-  color: #24292f !important;
+  color: #000000 !important;
 }
 html[data-theme="light"] .copy-code {
   border-color: rgba(0, 0, 0, .18);
