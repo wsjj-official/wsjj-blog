@@ -1,35 +1,23 @@
 {{ define "main" }}
-{{- $groups := hugo.Data.friendlinks | default slice -}}
-{{- $total := 0 -}}
-{{- range $groups }}{{ $total = add $total (len .links) }}{{ end -}}
-<div class="container page-layout">
-  <section class="page-head card">
-    <h1 class="page-title">{{ .Title }}</h1>
-    <p class="page-desc">共 {{ $total }} 位朋友 · 数据来自旧站 Links 插件</p>
-  </section>
-
-  {{- with .Content }}
-  <div class="post-content card">{{ . }}</div>
-  {{- end }}
-
-  {{- range $groups }}
-  <section class="link-group">
-    <h2 class="link-group-title">{{ .name }}<span>{{ len .links }}</span></h2>
-    <div class="link-grid">
-      {{- range .links }}
-      <a class="link-card card" href="{{ .url }}" target="_blank" rel="noopener nofollow">
-        <img class="link-logo" src="{{ .logo }}" alt="{{ .name }}" loading="lazy"
-             onerror="this.style.visibility='hidden'">
-        <span class="link-info">
-          <strong>{{ .name }}</strong>
-          {{- with .description }}<small>{{ . }}</small>{{ end }}
-        </span>
-      </a>
-      {{- end }}
-    </div>
-  </section>
-  {{- end }}
-
-  {{ partial "comments-list.html" . }}
+<div class="card archive-head">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <p class="archive-desc">{{ with .Description }}{{ . }}{{ else }}友情链接{{ end }}</p>
 </div>
+{{- range hugo.Data.friendlinks }}
+<div class="card widget friends-group">
+  <div class="widget-title"><i class="ri-links-line"></i>{{ .name }}</div>
+  <div class="friends-list">
+    {{- range .links }}
+    <a class="friend-item" href="{{ .url }}" target="_blank" rel="noopener nofollow" title="{{ .description }}">
+      {{- with .logo }}<img class="friend-avatar" src="{{ . }}" alt="友链" loading="lazy">{{ end }}
+      <span class="friend-info">
+        <span class="friend-name">{{ .name }}</span>
+        <span class="friend-desc">{{ .description }}</span>
+      </span>
+    </a>
+    {{- end }}
+  </div>
+</div>
+{{- end }}
+{{- with .Content }}<div class="card widget">{{ . }}</div>{{ end }}
 {{ end }}

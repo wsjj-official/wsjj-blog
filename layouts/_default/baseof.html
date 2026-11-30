@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 {{- $d := site.Data.dream2plus -}}
 {{- $style := $d.basic_style -}}
 <html lang="zh-CN" class="{{ $style.theme_style | default "default" }}">
@@ -8,7 +8,7 @@
 <body>
   {{ partial "theme-config.html" . }}
   {{ partial "navbar.html" . }}
-  {{- if ne (printf "%v" $style.enable_banner) "false" }}
+  {{- if and .IsHome (ne (printf "%v" $style.enable_banner) "false") }}
   {{ partial "banner.html" . }}
   {{- end }}
   <section class="section">

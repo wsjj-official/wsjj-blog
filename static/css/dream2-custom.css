@@ -105,3 +105,71 @@ html .column-main, html .column-side { opacity: 1 !important; }
   .dream2-container-content-main .column-main { flex: 1 1 auto; min-width: 0; }
   .dream2-container-content-main .column-side { flex: 0 0 300px; max-width: 300px; }
 }
+/* ================= 三栏布局兜底（主题依赖 html.loaded + 粘性脚本） ================= */
+@media (min-width: 1025px) {
+  .dream2-container-content-main { max-width: 1440px !important; }
+  .dream2-container-content-main .columns {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 0 !important;
+  }
+  .dream2-container-content-main .column {
+    padding: 0 !important;
+    opacity: 1 !important;
+  }
+  .dream2-container-content-main .column-main {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+    max-width: none !important;
+  }
+  .dream2-container-content-main .column-side {
+    flex: 0 0 300px !important;
+    width: 300px !important;
+    max-width: 300px;
+    position: sticky !important;
+    top: 4.5rem;
+    align-self: flex-start;
+  }
+  .dream2-container-content-main .column-right { top: auto; bottom: 1rem; align-self: flex-end; }
+}
+@media (max-width: 1024px) {
+  .dream2-container-content-main .column-side { display: none !important; }
+}
+
+/* ---------- 代码块（Hugo chroma）适配主题 ---------- */
+.main-content.article .highlight { margin: 1rem 0; border-radius: 8px; overflow: hidden; }
+.main-content.article .highlight pre { margin: 0 !important; padding: 1rem 1.1rem !important; background: #f7f8fa !important; color: #24292f !important; overflow: auto; }
+.main-content.article pre code { background: none !important; }
+html.night .main-content.article .highlight pre { background: #1b1e28 !important; color: #d7dae0 !important; }
+html.night .main-content.article .highlight .k, html.night .main-content.article .highlight .kd { color: #c792ea; }
+html.night .main-content.article .highlight .s, html.night .main-content.article .highlight .s1, html.night .main-content.article .highlight .s2 { color: #a5d6a7; }
+html.night .main-content.article .highlight .c, html.night .main-content.article .highlight .c1 { color: #6a737d; font-style: italic; }
+html.night .main-content.article .highlight .nf, html.night .main-content.article .highlight .nb { color: #82aaff; }
+html.night .main-content.article .highlight .mi, html.night .main-content.article .highlight .mf { color: #f78c6c; }
+.main-content.article blockquote { border-left: 3px solid var(--theme); padding-left: 1rem; opacity: .9; }
+.main-content.article table { border-collapse: collapse; width: 100%; }
+.main-content.article th, .main-content.article td { border: 1px solid rgba(127,127,127,.25); padding: .4rem .6rem; }
+/* 侧栏头像兜底 */
+.profile-header .avatar { width: 72px; height: 72px; }
+
+/* ---------- 日志 / 友链 / 图库 ---------- */
+.moments-list .moment-item { padding: .9rem 0; border-bottom: 1px dashed rgba(127,127,127,.2); }
+.moments-list .moment-item:last-child { border-bottom: 0; }
+.moment-meta { font-size: .78rem; opacity: .6; margin-bottom: .35rem; }
+.moment-images { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.moment-images img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; }
+.friends-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; }
+.friend-item { display: flex; gap: .7rem; align-items: center; padding: .7rem; border-radius: 10px; background: rgba(127,127,127,.08); }
+.friend-item:hover { background: rgba(127,127,127,.16); }
+.friend-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.friend-info { display: flex; flex-direction: column; min-width: 0; }
+.friend-name { font-weight: 600; }
+.friend-desc { font-size: .78rem; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .7rem; }
+.photo-item { position: relative; display: block; border-radius: 10px; overflow: hidden; }
+.photo-item img { width: 100%; height: 140px; object-fit: cover; display: block; transition: transform .3s; }
+.photo-item:hover img { transform: scale(1.04); }
+.photo-name { position: absolute; left: 0; right: 0; bottom: 0; padding: .25rem .5rem; font-size: .75rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); }

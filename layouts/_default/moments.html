@@ -1,21 +1,19 @@
 {{ define "main" }}
-<div class="container page-layout">
-  <section class="page-head card">
-    <h1 class="page-title">{{ .Title }}</h1>
-    <p class="page-desc">共 {{ len hugo.Data.moments }} 条日志 · 来自旧站的 Moments 插件</p>
-  </section>
-
-  {{- with .Content }}
-  <div class="post-content card">{{ . }}</div>
-  {{- end }}
-
-  <div class="timeline">
-    {{- range hugo.Data.moments }}
-    <article class="moment card">
-      <time class="moment-date" datetime="{{ .date }}">{{ .date }}</time>
-      <div class="moment-body">{{ .html | safeHTML }}</div>
-    </article>
+<div class="card archive-head">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <p class="archive-desc">{{ with .Description }}{{ . }}{{ else }}零碎的动态与随想{{ end }}</p>
+</div>
+<div class="card widget moments-list">
+  {{- range hugo.Data.moments }}
+  <div class="moment-item">
+    <div class="moment-meta"><i class="ri-time-line"></i> {{ .time | default .date }}</div>
+    <div class="moment-body">{{ .html | safeHTML }}</div>
+    {{- with .images }}
+    <div class="moment-images">
+      {{- range . }}<a href="{{ . }}" data-fancybox="moment"><img src="{{ . }}" alt="动态图片" loading="lazy"></a>{{ end }}
+    </div>
     {{- end }}
   </div>
+  {{- end }}
 </div>
 {{ end }}

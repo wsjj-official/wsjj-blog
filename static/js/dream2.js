@@ -4,6 +4,23 @@
 
   document.documentElement.classList.add('loaded');
 
+  /* ---------- 导航栏搜索框接入站内搜索 ---------- */
+  (function () {
+    var box = document.querySelector('.navbar-search input[data-search-input]');
+    var toggle = document.querySelector('[data-search-toggle]');
+    if (!box || !toggle) return;
+    function go() {
+      var q = box.value.trim();
+      var panel = document.getElementById('search-panel');
+      if (!panel || !panel.hidden) return;
+      toggle.click();
+      var inp = document.getElementById('search-input');
+      if (inp) { inp.value = q; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); }
+    }
+    box.addEventListener('focus', go);
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  })();
+
   /* ---------- 主题切换 ---------- */
   var html = document.documentElement;
   var toggle = document.getElementById('toggle-mode');
@@ -39,7 +56,8 @@
   }
 
   /* ---------- 轮播 ---------- */
-  if (window.Swiper && document.querySelector('.card.widget.swiper')) {
+  var swiperEl = document.querySelector('.card.widget.swiper');
+  if (window.Swiper && swiperEl) {
     new window.Swiper('.card.widget.swiper', {
       loop: true,
       autoplay: { delay: 5000, disableOnInteraction: false },
@@ -47,6 +65,7 @@
       navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
       parallax: true
     });
+    swiperEl.classList.add('swiper-ready');
   }
 
   /* ---------- 纪念日倒计时 ---------- */
