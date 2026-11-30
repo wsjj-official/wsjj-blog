@@ -361,53 +361,42 @@ html.night #twikoo .el-input__inner { background: rgba(255,255,255,.03) !importa
 html { scroll-padding-top: 78px; }
 .highlight-target { scroll-margin-top: 78px; }
 
-/* ================= 卡片紧凑化：字号与边距缩小一档 ================= */
-.section .card,
-.column-side .card.widget { padding: .8rem .9rem !important; border-radius: 10px !important; }
-.column-side .card-title { font-size: .86rem !important; margin-bottom: .5rem !important; }
-.column-side .card-title-label { font-size: .95rem !important; }
-.column-side .card-content { font-size: .8rem !important; line-height: 1.6 !important; }
-.column-side .menu-list li { margin: .2rem 0 !important; }
-.column-side .menu-list li a { font-size: .8rem; }
-.column-side .tags .tag { font-size: .74rem !important; padding: .1rem .45rem !important; }
 
-/* 文章卡片 */
-.card.widget .title { font-size: 1.05rem !important; margin-bottom: .35rem !important; }
-.card.widget .meta { font-size: .74rem !important; }
-.card.widget .main-content { font-size: .82rem !important; line-height: 1.7 !important; }
-.card.widget hr { margin: .55rem 0 !important; }
-.card.widget .thumbnail-image { height: 160px !important; }
+
+/* ================= 卡片：字号保持原样，只收白边，让内容更贴边 ================= */
+.section .card { padding: .7rem .75rem !important; border-radius: 10px !important; }
+.column-side .card.widget { padding: .65rem .7rem !important; }
+
+/* 字号恢复（比紧凑版大回来） */
+.card.widget .title { font-size: 1.15rem !important; margin: 0 0 .4rem !important; }
+.card.widget .meta { font-size: .8rem !important; }
+.card.widget .main-content { font-size: .88rem !important; line-height: 1.75 !important; }
+.column-side .card-title { font-size: .92rem !important; margin-bottom: .45rem !important; }
+.column-side .card-title-label { font-size: 1rem !important; }
+.column-side .card-content { font-size: .86rem !important; line-height: 1.65 !important; }
+.column-side .menu-list li { margin: .22rem 0 !important; }
+.column-side .menu-list li a { font-size: .86rem; }
+.column-side .tags .tag { font-size: .78rem !important; padding: .12rem .48rem !important; }
+.column-side .card-content .more { margin-top: .4rem; }
+
+/* 文章正文与卡片边缘的距离也收一点 */
+.card-content.main { padding: 0 !important; }
+.card .card-content { padding-left: 0; padding-right: 0; }
 
 /* 目录 */
-.toc-content { font-size: .78rem !important; }
-.toc-content ul { padding-left: .75rem; }
-.toc-content li { margin: .18rem 0 !important; line-height: 1.5; }
-.toc-content a { display: block; padding: .1rem 0; border-radius: 4px; }
-.toc-content a:hover { color: var(--theme); }
-.toc-content a.active { color: var(--theme); font-weight: 600; padding-left: .2rem; }
+.toc-content { font-size: .84rem !important; }
+.toc-content li { margin: .16rem 0 !important; line-height: 1.5; }
 
-/* 归档/分类/标签页的列表密度 */
-.archive-list li { padding: .28rem 0 !important; font-size: .84rem; }
-
-html { scroll-behavior: smooth; }
-
-
-
-/* 复制按钮定位修正-v2：直接钉在代码块右上角 */
-.main-content.article .highlight { position: relative !important; }
-.main-content.article .highlight > .copy-code,
-.main-content.article pre > .copy-code {
-  position: absolute !important;
-  top: 8px !important;
-  right: 8px !important;
-  left: auto !important;
-  bottom: auto !important;
-  opacity: 0;
-  transition: opacity .18s ease;
+/* 分页：省略号与按钮更紧凑 */
+.pagination { margin: .8rem 0 0; }
+.pagination ul { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.pagination .page-link,
+.pagination .page-ellipsis {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; padding: 0 .5rem;
+  border-radius: 7px; font-size: .84rem;
+  background: rgba(127,127,127,.12); color: inherit;
 }
-.main-content.article .highlight:hover > .copy-code,
-.main-content.article pre:hover > .copy-code { opacity: 1; }
-
-/* Live2D 不要盖住左侧目录 */
-#waifu { z-index: 80 !important; }
-#waifu-tips { max-width: 220px; font-size: 12px; }
+.pagination .page-link.current { background: var(--theme); color: #fff; font-weight: 600; }
+.pagination .page-link.prev, .pagination .page-link.next { padding: 0 .7rem; }
+.pagination .page-ellipsis { background: transparent; opacity: .55; }
