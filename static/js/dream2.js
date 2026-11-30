@@ -214,6 +214,17 @@
     window.addEventListener('pageshow', function () { box.classList.remove('active'); });
   })();
 
+  /* ---------- 纪念日天数 ---------- */
+  (function () {
+    document.querySelectorAll('.timelife[data-love-time]').forEach(function (el) {
+      var raw = el.getAttribute('data-love-time');
+      var d = new Date(raw.length <= 10 ? raw + 'T00:00:00+08:00' : raw);
+      if (isNaN(d.getTime())) return;
+      var days = Math.floor((Date.now() - d.getTime()) / 86400000);
+      el.innerHTML = '已相伴 <b>' + days + '</b> 天';
+    });
+  })();
+
   /* ---------- 主题切换 ---------- */
   var html = document.documentElement;
   var toggle = document.getElementById('toggle-mode');
