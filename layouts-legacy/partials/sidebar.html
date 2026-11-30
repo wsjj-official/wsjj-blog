@@ -1,0 +1,45 @@
+{{- $idx := hugo.Data.taxonomy_index -}}
+{{- $cats := where $idx "kind" "categories" -}}
+{{- $tags := where $idx "kind" "tags" -}}
+{{- $posts := where site.RegularPages "Section" "archives" -}}
+<aside class="sidebar">
+  <section class="widget card author-card">
+    {{ partial "avatar.html" (dict "size" 72 "class" "avatar" "alt" site.Params.author) }}
+    <h3 class="author-name">{{ site.Params.author }}</h3>
+    <p class="author-bio">{{ site.Params.bio }}</p>
+    <ul class="author-stats">
+      <li><strong>{{ len $posts }}</strong><span>文章</span></li>
+      <li><strong>{{ len $cats }}</strong><span>分类</span></li>
+      <li><strong>{{ len $tags }}</strong><span>标签</span></li>
+    </ul>
+  </section>
+
+  <section class="widget card">
+    <h3 class="widget-title">最新文章</h3>
+    <ul class="widget-list">
+      {{- range first 6 $posts.ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+    <a class="widget-more" href="{{ "/archives/" | relURL }}">查看全部 →</a>
+  </section>
+
+  <section class="widget card">
+    <h3 class="widget-title">热门分类</h3>
+    <ul class="widget-tags">
+      {{- range first 14 $cats }}
+      <li><a class="chip" href="{{ printf "/categories/%s/" .slug | relURL }}">{{ .name }} <em>{{ .count }}</em></a></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="widget card">
+    <h3 class="widget-title">标签云</h3>
+    <ul class="widget-tags">
+      {{- range first 24 (sort $tags "count" "desc") }}
+      <li><a class="chip" href="{{ printf "/tags/%s/" .slug | relURL }}">{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+    <a class="widget-more" href="{{ "/tags/" | relURL }}">全部标签 →</a>
+  </section>
+</aside>

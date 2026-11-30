@@ -1,25 +1,10 @@
 {{ define "main" }}
-{{- $kind := .Data.Plural | default "categories" -}}
-{{- $isCat := eq $kind "categories" -}}
-{{- $pag := .Paginate .Pages -}}
-<div class="container layout">
-  <div class="main-col">
-    <section class="page-head card">
-      <p class="page-kicker">{{ if $isCat }}分类{{ else }}标签{{ end }}</p>
-      <h1 class="page-title">{{ .Title }}</h1>
-      <p class="page-desc">共 {{ len .Pages }} 篇文章</p>
-      <p class="page-back"><a href="{{ if $isCat }}{{ "/categories/" | relURL }}{{ else }}{{ "/tags/" | relURL }}{{ end }}">← 返回{{ if $isCat }}全部分类{{ else }}全部标签{{ end }}</a></p>
-    </section>
-
-    <div class="post-list">
-      {{- range $pag.Pages }}
-      {{ partial "post-card.html" . }}
-      {{- end }}
-    </div>
-
-    {{ partial "pagination.html" $pag }}
-  </div>
-
-  {{ partial "sidebar.html" . }}
+<div class="card archive-head">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <p class="archive-desc">共 {{ len .Pages }} 篇文章</p>
 </div>
+{{- range .Pages }}
+{{ partial "post-card.html" . }}
+{{- end }}
+{{ partial "pagination.html" . }}
 {{ end }}

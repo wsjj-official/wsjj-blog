@@ -1,0 +1,27 @@
+{{- $d := site.Data.dream2plus -}}
+{{- $info := $d.basic_info -}}
+{{- $style := $d.basic_style -}}
+<style>
+{{- with $style.custom_font }}
+  @font-face { font-family: "Dream Font"; font-display: swap; font-weight: 400; src: url("{{ . }}") format("truetype"); }
+{{- end }}
+  html {
+    --theme: {{ $style.theme_color | default "#50bfff" }};
+    --pjax-animation-bg-alpha: calc(100/100);
+    {{- if $style.cursor }}
+    --cursor-default: url(/assets/cursor/breeze/Arrow.cur), auto;
+    --cursor-pointer: url(/assets/cursor/breeze/Hand.cur), pointer;
+    --cursor-text: url(/assets/cursor/breeze/IBeam.cur), auto;
+    --cursor-zoom-in: url(/assets/cursor/breeze/Cross.cur), zoom-in;
+    {{- end }}
+  }
+  html.night { --theme: {{ $style.night_theme_color | default "#5d93db" }}; }
+  {{- if and $info.enable_image_bg $style.background_pc }}
+  body { background-image: url("{{ $style.background_pc }}"); background-size: cover; background-attachment: fixed; }
+  html.night body { background-image: url("{{ $style.night_background_pc | default $style.background_pc }}"); }
+  @media screen and (max-width: 768px) {
+    body { background-image: url("{{ $style.background_mobile | default $style.background_pc }}"); }
+    html.night body { background-image: url("{{ $style.night_background_mobile | default $style.background_pc }}"); }
+  }
+  {{- end }}
+</style>

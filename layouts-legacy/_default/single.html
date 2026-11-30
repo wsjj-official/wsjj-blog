@@ -1,0 +1,17 @@
+﻿{{ define "main" }}
+<div class="container page-layout">
+  <article class="article-main">
+    <header class="article-head card">
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+    </header>
+    <div class="post-content card">
+      {{ .Content }}
+    </div>
+    {{- if site.Params.twikoo.showStaticComments }}{{ partial "comments-list.html" . }}{{ end }}
+    {{- if and site.Params.twikoo.enable site.Params.twikoo.envId }}
+    {{ partial "comments.html" . }}
+    {{- end }}
+  </article>
+</div>
+{{ end }}

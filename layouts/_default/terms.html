@@ -1,18 +1,19 @@
 {{ define "main" }}
-{{- $kind := .Params.taxonomyKind | default (.Data.Plural) | default "categories" -}}
-{{- $terms := where hugo.Data.taxonomy_index "kind" $kind -}}
-{{- $isCat := eq $kind "categories" -}}
-<div class="container page-layout">
-  <section class="page-head card">
-    <h1 class="page-title">{{ .Title | default (cond $isCat "全部分类" "全部标签") }}</h1>
-    <p class="page-desc">共 {{ len $terms }} 个{{ if $isCat }}分类{{ else }}标签{{ end }}，按文章数量排序</p>
-  </section>
-
-  <div class="term-grid card">
-    {{- range $terms }}
-    <a class="term-item" href="{{ printf "/%s/%s/" $kind .slug | relURL }}">
-      <span class="term-name">{{ .name }}</span>
-      <span class="term-count">{{ .count }}</span>
+{{- $plural := "tags" -}}
+{{- with .Params.taxonomyKind }}{{ $plural = . }}{{ end -}}
+{{- $terms := false -}}
+{{- with .Data }}{{ with .Terms }}{{ $terms = . }}{{ end }}{{ end -}}
+{{- if not $terms }}{{ $terms = index site.Taxonomies $plural }}{{ end -}}
+<div class="card archive-head">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <p class="archive-desc">共 {{ len $terms }} 个{{ if eq $plural "categories" }}分类{{ else }}标签{{ end }}</p>
+</div>
+<div class="card widget terms-grid">
+  <div class="terms-list">
+    {{- range $terms.ByCount }}
+    <a class="term-item" href="{{ .Page.RelPermalink }}" title="{{ .Page.LinkTitle }}">
+      <span class="term-name">{{ .Page.LinkTitle }}</span>
+      <span class="term-count">{{ .Count }}</span>
     </a>
     {{- end }}
   </div>

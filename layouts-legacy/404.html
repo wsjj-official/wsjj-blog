@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="container notfound">
+  <h1>404</h1>
+  <p>页面走丢了，可能是旧链接失效或者地址拼写有误。</p>
+  <p><a href="{{ "/" | relURL }}">返回首页</a> · <a href="{{ "/archives/" | relURL }}">浏览全部文章</a></p>
+</div>
+{{ end }}

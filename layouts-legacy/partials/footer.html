@@ -1,0 +1,56 @@
+﻿<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <p class="copyright">
+        © {{ now.Year }} <a href="{{ "/" | relURL }}">{{ site.Title }}</a> · Powered by
+        <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> ·
+        托管于 <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+      </p>
+      <p class="beian">
+        {{- with site.Params.icp }}
+        <a href="{{ site.Params.icpUrl }}" target="_blank" rel="noopener nofollow">{{ . }}</a>
+        {{- end }}
+        {{- with site.Params.police }}
+        <a href="{{ site.Params.policeUrl }}" target="_blank" rel="noopener nofollow">{{ . }}</a>
+        {{- end }}
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ "/rss.xml" | relURL }}" title="RSS">RSS</a>
+      {{- with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+      {{- with site.Params.bilibili }}<a href="{{ . }}" target="_blank" rel="noopener">哔哩哔哩</a>{{ end }}
+      {{- with site.Params.email }}<a href="mailto:{{ . }}">邮箱</a>{{ end }}
+    </div>
+  </div>
+
+  <div class="container footer-badges">
+    <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
+      <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
+    </a>
+    <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
+      <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
+    </a>
+  </div>
+  {{- if site.Params.stats }}
+  <div class="container footer-stats" id="footer-stats" hidden>
+    <span class="footer-stat">总访问 <b id="busuanzi_value_site_pv">0</b> 次</span>
+    <span class="footer-stat">访客 <b id="busuanzi_value_site_uv">0</b> 人</span>
+    <span class="footer-stat">本页阅读 <b id="busuanzi_value_page_pv">0</b> 次</span>
+  </div>
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('footer-stats');
+      if (!box) return;
+      // 本地预览时 busuanzi 返回的是 localhost 公共计数器，数字没意义就不显示
+      var isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
+      if (isLocal) return;
+      function show() {
+        var pv = document.getElementById('busuanzi_value_site_pv');
+        if (pv && pv.textContent && pv.textContent !== '0' && pv.textContent !== '-') box.hidden = false;
+      }
+      var n = 0, timer = setInterval(function () { show(); if (++n > 20) clearInterval(timer); }, 300);
+      setTimeout(show, 1200);
+    })();
+  </script>
+  {{- end }}</footer>

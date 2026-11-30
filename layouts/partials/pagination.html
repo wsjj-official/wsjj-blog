@@ -1,26 +1,17 @@
-{{- $pag := . -}}
+{{- $p := . -}}
+{{- $pag := $.Paginator -}}
 {{- if gt $pag.TotalPages 1 }}
 <nav class="pagination" aria-label="分页">
-  {{- if $pag.HasPrev }}
-  <a class="page-link" href="{{ $pag.Prev.URL }}" rel="prev">← 上一页</a>
-  {{- end }}
-  {{- $current := $pag.PageNumber }}
-  {{- $total := $pag.TotalPages }}
-  {{- range $pag.Pagers }}
-  {{- $n := .PageNumber }}
-  {{- $show := or (le $n 2) (ge $n (sub $total 1)) (and (ge $n (sub $current 1)) (le $n (add $current 1))) }}
-  {{- if $show }}
-  {{- if eq $n $current }}
-  <span class="page-link current" aria-current="page">{{ $n }}</span>
-  {{- else }}
-  <a class="page-link" href="{{ .URL }}">{{ $n }}</a>
-  {{- end }}
-  {{- else if or (eq $n 3) (eq $n (sub $total 2)) }}
-  <span class="page-gap">…</span>
-  {{- end }}
-  {{- end }}
-  {{- if $pag.HasNext }}
-  <a class="page-link" href="{{ $pag.Next.URL }}" rel="next">下一页 →</a>
-  {{- end }}
+  <ul>
+    {{- if $pag.HasPrev }}
+    <li><a class="page-link" href="{{ $pag.Prev.URL }}" aria-label="上一页">上一页</a></li>
+    {{- end }}
+    {{- range $pag.Pagers }}
+    <li><a class="page-link{{ if eq . $pag }} current{{ end }}" href="{{ .URL }}">{{ .PageNumber }}</a></li>
+    {{- end }}
+    {{- if $pag.HasNext }}
+    <li><a class="page-link" href="{{ $pag.Next.URL }}" aria-label="下一页">下一页</a></li>
+    {{- end }}
+  </ul>
 </nav>
 {{- end }}

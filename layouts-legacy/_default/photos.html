@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $photos := hugo.Data.photos | default slice -}}
+<div class="container page-layout">
+  <section class="page-head card">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-desc">共 {{ len $photos }} 张图片 · 数据来自旧站 Photos 插件</p>
+  </section>
+
+  {{- with .Content }}
+  <div class="post-content card">{{ . }}</div>
+  {{- end }}
+
+  <div class="photo-grid">
+    {{- range $photos }}
+    <figure class="photo-card card">
+      <a href="{{ .url | relURL }}" target="_blank" rel="noopener">
+        <img src="{{ .cover | default .url | relURL }}" alt="{{ .name }}" loading="lazy">
+      </a>
+      {{- if or .name .description }}
+      <figcaption>{{ .name }}{{ with .description }} · {{ . }}{{ end }}</figcaption>
+      {{- end }}
+    </figure>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

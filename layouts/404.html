@@ -1,7 +1,7 @@
 {{ define "main" }}
-<div class="container notfound">
-  <h1>404</h1>
-  <p>页面走丢了，可能是旧链接失效或者地址拼写有误。</p>
-  <p><a href="{{ "/" | relURL }}">返回首页</a> · <a href="{{ "/archives/" | relURL }}">浏览全部文章</a></p>
+<div class="card archive-head error-page">
+  <h1 class="error-code">404</h1>
+  <p class="error-desc">页面走丢了…要不回首页看看？</p>
+  <p><a class="button is-link is-rounded" href="{{ "/" | relURL }}">返回首页</a></p>
 </div>
 {{ end }}

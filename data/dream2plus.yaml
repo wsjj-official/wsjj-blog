@@ -1,0 +1,380 @@
+basic_info:
+  metadata_name: wangshengjj
+  footer_layout:
+  - line:
+    - type: copyright
+    - type: site_name
+    - type: theme_copyright
+      show_style:
+      - mobile_line
+  - line:
+    - type: icp
+    - type: security
+      show_style:
+      - mobile_line
+  - line:
+    - type: site_time
+    - type: busuanzi
+      show_style:
+      - mobile_line
+  - line:
+    - type: cloud
+    - type: speed
+      show_style:
+      - mobile_line
+  referrer_policy: strict-origin-when-cross-origin
+  menu_center: false
+  global_time_format: yyyy-MM-dd
+  footer_center: true
+  cdn_by_logo: https://cos.wsjj.top/halo/youpaiyun.png
+  cloud_by_logo: https://cos.wsjj.top/halo/5643ddeb214f52e1413702bba543b379.jpeg
+  show_upvote: true
+  document_visible_title: 好耶^v^
+  record_number: 蒙ICP备2022001904号-2
+  page_switch_animation: true
+  index_inform: 不管现在有多么悲伤，今后还是会顺利长大。所以别担心，未来一点都不可怕！---《铃芽之旅》
+  record_number_ps: 蒙公网安备 15078102000284号
+  lazy_enable: false
+  night_logo: https://cos.wsjj.top/halo/logo4.png
+  cloud_by_url: https://curl.qcloud.com/WcMApdVH
+  website_time: 2022-05-18T00:00
+  show_visit: true
+  document_hidden_title: 不要走嘛>_<
+  keyword: ''
+  cdn_by_url: https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral
+  header_fixed: true
+basic_style:
+  console:
+    console_icon_new:
+      value: ri-equalizer-line
+    console_title: 控制台
+    console_url: /console
+    console_target: _blank
+    console_logon_url: /login
+    console_logon_target: _blank
+    console_icon: ri-equalizer-line
+  carousel_open: true
+  show_mobile_console: true
+  theme_color: '#50bfff'
+  logon:
+    console_post_icon:
+      value: ri-book-read-line
+    console_single_pages_icon:
+      value: ri-pages-line
+    console_moment_icon:
+      value: ri-camera-lens-line
+    console_login_icon:
+      value: ri-fingerprint-line
+    console_person_icon:
+      value: ri-account-circle-line
+    console_manage_icon:
+      value: ri-settings-3-line
+    console_logout_icon:
+      value: ri-logout-circle-line
+    console_single_pages_class: ri-pages-line
+    console_moment_class: ri-camera-lens-line
+    console_person_class: ri-account-circle-line
+    console_login_class: ri-fingerprint-line
+    console_manage_class: ri-settings-3-line
+    console_logout_class: ri-logout-circle-line
+    console_post_class: ri-book-read-line
+  enable_image_bg: false
+  banner_hide_info: false
+  sidebar_column: all
+  theme_style: default
+  night_theme_color: '#5d93db'
+  default_theme: system
+  show_console: console
+  right_sidebar_sticky: bottom
+  drawer_toc: true
+  banner_hide_mask: false
+  left_sidebar_sticky: top
+  load_progress: center
+  banner_full_screen: false
+  web_font: custom
+  enable_banner: image
+  carousel_options:
+  - title: 【容器应用系列教程】Kubernetes V1.25.11版本集群部署Docker作为容器引擎(Centos7)
+    url: https://www.wsjj.top/archives/163
+    image: https://cos.wsjj.top/halo/Fx8DI9_X0AAPYyP.jpg
+    target: _blank
+  - title: 基于Kubernetes1.20.7部署高可用集群
+    url: https://www.wsjj.top/archives/kubernetes
+    image: https://cos.wsjj.top/halo/FwkmvvzXoAEVrWy.jfif
+    target: _blank
+  - title: 在Windows系统上使用WSL部署vLLM开源大模型框架
+    url: https://www.wsjj.top/archives/vllm
+    image: https://cos.wsjj.top/halo/vllm.png
+    target: _blank
+    keyword: ''
+  background_pc: https://api.sretna.cn/api/scenery/auto
+  banner_description: WangShengJJのBlog
+  banner_image: https://cos.wsjj.top/halo/VRChat04.png
+  custom_font: https://www.wsjj.top/upload/MiSans-Demibold.ttf
+  keyword: ''
+  night_background_mobile: https://api.sretna.cn/api/scenery/auto
+  background_mobile: https://api.sretna.cn/api/scenery/auto
+  night_background_pc: https://api.sretna.cn/api/scenery/auto
+post:
+  cursor: true
+  top_thumbnail_mode: back
+  breadcrumb_post_list:
+  - publish_time
+  - visit
+  - comment
+  - upvote
+  - heat
+  custom_post_share:
+  - qq
+  - qzone
+  - wechat
+  - weibo
+  - douban
+  - google
+  - link
+  - poster
+  post_donate_style: donate_style_qr
+  default_copyright: cc-by
+  enable_copyright: true
+  show_ai_summary: true
+  invalid_tips_day: 99999999
+  enable_post_share: true
+  enable_post_donate: false
+  thumbnail_mode: default
+  breadcrumb_detail_list:
+  - publish_time
+  - visit
+  - comment
+  - upvote
+  - read_time
+  show_img_name: false
+  show_edit_content: true
+  breadcrumb_list:
+  - publish_time
+  - visit
+  - comment
+  - upvote
+  - heat
+  - read_time
+  - edit
+  code_fold_line: '50'
+  default_thumbnail: https://cos.wsjj.top/halo/logo3.png
+sidebar:
+  countdown_name: 纪念日
+  countdown_cycle: yearly
+  music_mode: playlist
+  recent_posts_pinned: false
+  recent_posts_more: true
+  enable_color_character: true
+  recent_posts_num: 5
+  recent_comments_num: 5
+  categories_more: true
+  custom_stats:
+  - post
+  - category
+  - tag
+  tags_more: true
+  enable_mobile_toc_menu: true
+  tagcloud_more: true
+  music_config: ''
+  random_posts_more: true
+  countdown_mode: countdown
+  wechat:
+    wechat_img_face: ''
+    wechat_img_face_color: '#07c261'
+    wechat_url: https://m.vlink.cc/mp?name=https://%E7%BD%91%E7%AC%99%E4%B9%85%E4%B9%85/WfGBu8ussiLj6Ec&mp=gh_0dbd750f2f90&path=pagesA/start/start.html&img=
+    wechat_img_back_color: '#ffffff'
+    wechat_img_back: https://cos.wsjj.top/halo/%E6%89%AB%E7%A0%81_%E6%90%9C%E7%B4%A2%E8%81%94%E5%90%88%E4%BC%A0%E6%92%AD%E6%A0%B7%E5%BC%8F-%E6%A0%87%E5%87%86%E8%89%B2%E7%89%88.png
+    keyword: ''
+  tags_num: '18'
+  enable_tag_color: true
+  random_posts_num: 5
+  sidebar_show:
+  - type: notice
+    position: right
+    hide: is-not-hidden
+    content: 恢复更新啦！
+  - type: toc
+    position: left
+    hide: is-not-hidden
+  - type: music
+    position: right
+    hide: is-not-hidden
+  - type: wechat
+    position: right
+    hide: is-not-hidden
+    title: 网笙久久的博客微信小程序
+    icon: ri-links-line
+  - type: countdown
+    position: right
+    hide: is-not-hidden
+  - type: recent_posts
+    position: right
+    hide: is-not-hidden
+  - type: recent_comments
+    position: right
+    hide: is-not-hidden
+  - type: profile
+    position: left
+    hide: is-not-hidden
+  - type: categories
+    position: left
+    hide: is-not-hidden
+  - type: random_posts
+    position: left
+    hide: is-not-hidden
+  - type: tags
+    position: left
+    hide: is-not-hidden
+  tagcloud_num: 32
+  custom_options:
+  - name: QQ聊天
+    icon: ri-qq-fill
+    url: tencent://message/?uin=${2644373507}&Site=&Menu=yes
+    icon_new:
+      name: mingcute:qq-fill
+      width: 1.5em
+      color: ''
+      value: <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24"><path fill="currentColor" d="M18.477 16.953c-.447 1.491-1.001 2.382-2.137 3.445c.579.193 1.522.46 1.66
+        1.147l-.036.099c-.574.417-2.161.352-2.867.355c-.487.003-.978.016-1.464-.009l-.608-.068l-.507.058L12 22l-.518-.02l-.507-.058l-.608.068c-.486.025-.977.012-1.464.009c-.706-.003-2.292.062-2.866-.355L6
+        21.545c.139-.687 1.082-.954 1.661-1.147c-1.137-1.063-1.691-1.954-2.137-3.445c-.04.224-.074.438-.21.628c-.474.664-1.539.486-1.772-.295c-.109-.365.032-.808.106-1.148a18 18 0 0 1 1.168-3.515l.375-.797l.242-.502a1.1
+        1.1 0 0 0 .067-.378c.053-1.179-.11-2.431.105-3.614C6.162 4.258 8.879 2 12 2s5.838 2.258 6.395 5.332c.215 1.183.053 2.435.105 3.614c.007.148.018.236.067.378l.242.502l.375.797a18 18 0 0 1 1.168 3.515c.074.34.215.783.107
+        1.148c-.233.781-1.299.959-1.773.295c-.136-.19-.17-.404-.209-.628"></path></svg>
+  - name: Github
+    icon: ri-github-fill
+    url: https://github.com/wsjj-official
+    icon_new:
+      name: mdi:github
+      width: 1.5em
+      color: ''
+      value: <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1
+        .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11
+        2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12
+        2"></path></svg>
+  - name: 给我发邮件
+    icon: ri-mail-fill
+    url: mailto:2644373507@qq.com
+    icon_new:
+      name: material-symbols:mail
+      width: 1.5em
+      color: ''
+      value: <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22
+        6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z"></path></svg>
+  - name: RSS
+    icon: ri-rss-fill
+    url: https://www.wsjj.top/rss.xml
+    icon_new:
+      name: material-symbols:rss-feed
+      width: 1.5em
+      color: ''
+      value: <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24"><path fill="currentColor" d="M3.588 20.413Q3 19.825 3 19t.588-1.412T5 17t1.413.588T7 19t-.587 1.413T5
+        21t-1.412-.587M17 21q0-2.925-1.1-5.462t-3-4.438t-4.437-3T3 7V4q3.55 0 6.625 1.325t5.4 3.65t3.65 5.4T20 21zm-6 0q0-1.675-.625-3.113T8.65 15.35t-2.537-1.725T3 13v-3q2.3 0 4.288.863t3.487 2.362t2.363
+        3.488T14 21z"></path></svg>
+  notice_show_mode: index
+  enable_tagcloud_color: true
+  providerMirror: https://cravatar.cn/avatar/{hash}
+  netease_playlist_id: '8043180114'
+  categories_names:
+  - '426'
+  - '540'
+  - '440'
+  - '225'
+  show_tagcloud_style: false
+  color_character: 一件事情是幸福还是不幸，关键是你怎么去看。
+  countdown_date: '2022-05-11'
+  profile_theme_button: 关注我|https://space.bilibili.com/219606508
+page_config:
+  search:
+    search_style: box
+    search_target: _self
+    search_limit: 10
+    search_empty_tips: 没有搜索结果
+  show_exchange_info: true
+  link_feed_count: 30
+  message_board_comment_source: all
+  enable_tags_tag_color: true
+  message_board_comment_count: 20
+  link_enable_comment: true
+  enable_journals_comment: true
+  enable_journals_share: true
+  message_board_desc: 理性发言，友善交流；拒绝谩骂与广告，共建清净留言区。
+  enable_journals_tags: true
+  enable_journals_owner: false
+  links_info: '<h5>各位想要申请友链的小伙伴   请注意以下要求哦！</h5>
+
+    <h6>1.您的站点必须是全站https访问</h6>
+
+    <h6>2.您的站点建站超过3个月，并且无恶意记录</h6>
+
+    <h6>3.您的站点已经通过ICP备案</h6>
+
+    <h6>4.遵守国家法规，循序社会主义核心价值观</h6>'
+  links_descriptive: ''
+  links_default_avatar: https://cos.wsjj.top/halo/touxiang.png
+  links_blogger_avatar: https://www.wsjj.top/upload/touxiang.png
+  links_rss_address: https://www.wsjj.top/rss.xml
+  keyword: ''
+enhance:
+  effects_lantern:
+    effects_lantern_left: 欢
+    effects_lantern_right: 迎
+  effects_universe_mode: night
+  effects_rain_mode: none
+  effects_circle_magic_mode: none
+  cursor_click: firework
+  error:
+    style_4xx: error/common/error_default
+    style_5xx: error/common/error_default
+  pjax_config:
+    animation_style: orbit-system
+    animation_bg_alpha: '100'
+  cursor_style: breeze
+  disable_debug: false
+  effects_snowflake_mode: none
+  enable_debug: false
+  cursor_move: fairyDustCursor
+  mobile_special_effects: false
+  effects_lantern_mode: none
+  enable_sw: 'false'
+  sw_cdn_source: 'https://unpkg.com
+
+    https://cdn.onmicrosoft.cn
+
+    https://npm.elemecdn.com'
+  enable_pjax: true
+  effects_sakura_mode: none
+  effects_quantum_silk_thread_mode: none
+  gray_mode_group:
+    enable_gray_mode: false
+  enable_console_version_info: true
+  busuanzi_group:
+    enable_busuanzi: true
+security_link_config:
+  security_link_page_title: '{title}-安全中心'
+  security_link_jump_desc: 您即将离开{title}，去往：{url}
+  enable_security_link: false
+  security_link_auto_jump_time: 5
+  security_link_site_img_background: https://bing.ee123.net/img/
+  security_link_site_title: '{title}'
+  custom_effects_show:
+  - click
+  - move
+  - effects
+pwa:
+  theme_color: '#50bfff'
+  enable_pwa: false
+  apple_status_bar_style: black
+pop_notice:
+  pop_notice_title: 通知
+  pop_notice_show_time: 10
+  pop_notice_vertical: top
+  pop_notice_btn: 我知道了
+  pop_notice_orientation: right
+  pop_notice_show_mode: forever
+  show_pop_notice: 'false'
+  pop_notice_content: 博客恢复更新啦
+custom:
+  external_js_body: ''
+  external_js_head: ''
+  inline_js_body: ''
+  inline_body_html: ''

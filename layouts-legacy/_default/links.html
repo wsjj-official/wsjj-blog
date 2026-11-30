@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $groups := hugo.Data.friendlinks | default slice -}}
+{{- $total := 0 -}}
+{{- range $groups }}{{ $total = add $total (len .links) }}{{ end -}}
+<div class="container page-layout">
+  <section class="page-head card">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-desc">共 {{ $total }} 位朋友 · 数据来自旧站 Links 插件</p>
+  </section>
+
+  {{- with .Content }}
+  <div class="post-content card">{{ . }}</div>
+  {{- end }}
+
+  {{- range $groups }}
+  <section class="link-group">
+    <h2 class="link-group-title">{{ .name }}<span>{{ len .links }}</span></h2>
+    <div class="link-grid">
+      {{- range .links }}
+      <a class="link-card card" href="{{ .url }}" target="_blank" rel="noopener nofollow">
+        <img class="link-logo" src="{{ .logo }}" alt="{{ .name }}" loading="lazy"
+             onerror="this.style.visibility='hidden'">
+        <span class="link-info">
+          <strong>{{ .name }}</strong>
+          {{- with .description }}<small>{{ . }}</small>{{ end }}
+        </span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{ partial "comments-list.html" . }}
+</div>
+{{ end }}

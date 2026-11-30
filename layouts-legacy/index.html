@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "archives").ByDate.Reverse -}}
+{{- $pag := .Paginate $posts -}}
+<div class="container layout">
+  <div class="main-col">
+    <section class="hero card">
+      {{ partial "avatar.html" (dict "size" 88 "class" "hero-avatar" "alt" site.Params.author) }}
+      <div class="hero-text">
+        <h1 class="hero-title">{{ site.Title }}</h1>
+        <p class="hero-sub">{{ site.Params.subtitle }}</p>
+        <p class="hero-bio">{{ site.Params.bio }}</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">最新文章</h2>
+      <a class="section-more" href="{{ "/archives/" | relURL }}">全部 {{ len $posts }} 篇 →</a>
+    </div>
+
+    <div class="post-list">
+      {{- range $pag.Pages }}
+      {{ partial "post-card.html" . }}
+      {{- end }}
+    </div>
+
+    {{ partial "pagination.html" $pag }}
+  </div>
+
+  {{ partial "sidebar.html" . }}
+</div>
+{{ end }}
