@@ -28,7 +28,7 @@
 
 <script>
   window.DreamConfig = {
-    theme_base: "/",
+    theme_base: "/assets",
     theme_version: "1.26.1",
     default_theme: {{ $style.default_theme | default "system" | jsonify | safeJS }},
     load_progress: {{ $style.load_progress | default "center" | jsonify | safeJS }},

@@ -1,0 +1,129 @@
+/* ===================================================================
+   代码高亮：自带一套浅色/深色配色，覆盖主题 Bulma 的 code/pre 底色
+   —— 白色主题用浅底深字，黑色主题用深底浅字
+   =================================================================== */
+
+/* 行内代码 */
+.main-content.article code:not([class*="language"]):not(.hljs) {
+  background: rgba(127, 127, 127, .16) !important;
+  color: var(--theme) !important;
+  padding: .12em .4em !important;
+  border-radius: 4px;
+  font-size: .92em;
+}
+
+/* 代码块容器 */
+.main-content.article .highlight {
+  margin: 1.1rem 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  border: 1px solid rgba(127, 127, 127, .16);
+}
+.main-content.article .highlight pre,
+.main-content.article pre {
+  margin: 0 !important;
+  padding: 1rem 1.15rem !important;
+  overflow-x: auto;
+  line-height: 1.7;
+  font-size: .875rem;
+  tab-size: 2;
+}
+.main-content.article .highlight pre code,
+.main-content.article pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  font-size: 1em;
+}
+
+/* ---------- 浅色主题 ---------- */
+html:not(.night) .main-content.article .highlight,
+html:not(.night) .main-content.article .highlight pre,
+html:not(.night) .main-content.article pre {
+  background: #f6f8fa !important;
+  color: #24292f !important;
+}
+html:not(.night) .main-content.article .highlight .chroma,
+html:not(.night) .main-content.article .highlight code { color: #24292f !important; }
+
+/* ---------- 深色主题 ---------- */
+html.night .main-content.article .highlight,
+html.night .main-content.article .highlight pre,
+html.night .main-content.article pre {
+  background: #1b1e28 !important;
+  color: #d7dae0 !important;
+}
+html.night .main-content.article .highlight .chroma,
+html.night .main-content.article .highlight code { color: #d7dae0 !important; }
+
+/* ---------- 语法着色（浅） ---------- */
+html:not(.night) .highlight .k,
+html:not(.night) .highlight .kd,
+html:not(.night) .highlight .kn,
+html:not(.night) .highlight .kr { color: #cf222e; font-weight: 600; }
+html:not(.night) .highlight .s,
+html:not(.night) .highlight .s1,
+html:not(.night) .highlight .s2,
+html:not(.night) .highlight .sb,
+html:not(.night) .highlight .sd { color: #0a3069; }
+html:not(.night) .highlight .c,
+html:not(.night) .highlight .c1,
+html:not(.night) .highlight .cm { color: #6e7781; font-style: italic; }
+html:not(.night) .highlight .nf,
+html:not(.night) .highlight .nb,
+html:not(.night) .highlight .nc { color: #8250df; }
+html:not(.night) .highlight .mi,
+html:not(.night) .highlight .mf,
+html:not(.night) .highlight .m { color: #0550ae; }
+html:not(.night) .highlight .nv,
+html:not(.night) .highlight .vg { color: #953800; }
+html:not(.night) .highlight .o,
+html:not(.night) .highlight .p { color: #24292f; }
+html:not(.night) .highlight .nt { color: #116329; }
+
+/* ---------- 语法着色（深） ---------- */
+html.night .highlight .k,
+html.night .highlight .kd,
+html.night .highlight .kn,
+html.night .highlight .kr { color: #c792ea; font-weight: 600; }
+html.night .highlight .s,
+html.night .highlight .s1,
+html.night .highlight .s2,
+html.night .highlight .sb,
+html.night .highlight .sd { color: #a5d6a7; }
+html.night .highlight .c,
+html.night .highlight .c1,
+html.night .highlight .cm { color: #6a737d; font-style: italic; }
+html.night .highlight .nf,
+html.night .highlight .nb,
+html.night .highlight .nc { color: #82aaff; }
+html.night .highlight .mi,
+html.night .highlight .mf,
+html.night .highlight .m { color: #f78c6c; }
+html.night .highlight .nv,
+html.night .highlight .vg { color: #ffcb6b; }
+html.night .highlight .o,
+html.night .highlight .p { color: #d7dae0; }
+html.night .highlight .nt { color: #7fdbca; }
+
+/* 行号 */
+.main-content.article .highlight .ln,
+.main-content.article .highlight .lnt { color: #8b949e !important; margin-right: .8em; user-select: none; }
+
+/* 复制按钮 */
+.main-content.article pre .copy-code {
+  position: absolute;
+  top: .45rem;
+  right: .5rem;
+  padding: .12rem .5rem;
+  font-size: .72rem;
+  border-radius: 5px;
+  border: 1px solid rgba(127, 127, 127, .3);
+  background: rgba(127, 127, 127, .12);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.main-content.article pre { position: relative; }
+.main-content.article pre:hover .copy-code { opacity: 1; }

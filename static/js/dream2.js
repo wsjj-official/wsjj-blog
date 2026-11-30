@@ -21,6 +21,116 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   })();
 
+  /* ---------- 页脚加载耗时 ---------- */
+  (function () {
+    var el = document.querySelector('[data-speed]');
+    if (!el || !window.performance) return;
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var t = performance.timing || {};
+        var ms = (t.loadEventEnd && t.navigationStart) ? (t.loadEventEnd - t.navigationStart) : 0;
+        if (!ms) {
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          ms = nav ? Math.round(nav.duration) : 0;
+        }
+        el.textContent = ms ? '加载 ' + ms + ' ms' : '加载完成';
+      }, 0);
+    });
+  })();
+
+  /* ---------- 代码复制按钮 ---------- */
+  (function () {
+    document.querySelectorAll('.main-content.article pre').forEach(function (pre) {
+      if (pre.querySelector('.copy-code')) return;
+      var btn = document.createElement('button');
+      btn.className = 'copy-code';
+      btn.type = 'button';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = code ? code.innerText : pre.innerText;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1500);
+          });
+        }
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  /* ---------- 分享 ---------- */
+  (function () {
+    var box = document.querySelector('.post-share');
+    if (!box) return;
+    var url = encodeURIComponent(box.getAttribute('data-url') || location.href);
+    var title = encodeURIComponent(box.getAttribute('data-title') || document.title);
+    var map = {
+      weibo: 'https://service.weibo.com/share/share.php?url=' + url + '&title=' + title,
+      qq: 'https://connect.qq.com/widget/shareqq/index.html?url=' + url + '&title=' + title,
+      qzone: 'https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=' + url + '&title=' + title,
+      douban: 'https://shuo.douban.com/!service/share?href=' + url + '&name=' + title
+    };
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-share]');
+      if (!a) return;
+      var kind = a.getAttribute('data-share');
+      if (kind === 'copy') {
+        if (navigator.clipboard) navigator.clipboard.writeText(decodeURIComponent(url));
+        a.querySelector('i').className = 'ri-check-line';
+        setTimeout(function () { a.querySelector('i').className = 'ri-link'; }, 1500);
+        return;
+      }
+      if (kind === 'wechat') {
+        var tip = document.createElement('div');
+        tip.className = 'share-tip';
+        tip.textContent = '请复制链接后在微信中打开';
+        box.appendChild(tip);
+        setTimeout(function () { tip.remove(); }, 2000);
+        return;
+      }
+      if (map[kind]) window.open(map[kind], '_blank', 'width=700,height=560');
+    });
+  })();
+
+  /* ---------- 目录滚动高亮 ---------- */
+  (function () {
+    var toc = document.querySelector('.toc-content');
+    if (!toc) return;
+    var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+    var heads = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    }).filter(Boolean);
+    if (!heads.length) return;
+    function onScroll() {
+      var y = window.scrollY + 120, idx = 0;
+      heads.forEach(function (h, i) { if (h.offsetTop <= y) idx = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  /* ---------- 页面切换动画（替代 pjax 的过场） ---------- */
+  (function () {
+    var box = document.createElement('div');
+    box.className = 'pjax-animation-container';
+    box.innerHTML = '<div class="orbit-system"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><div class="planet planet-1"></div><div class="planet planet-2"></div><div class="planet planet-3"></div><div class="sun"></div></div>';
+    document.body.appendChild(box);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (a.target === '_blank' || a.hasAttribute('data-not-pjax')) return;
+      if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+      if (a.hostname && a.hostname !== location.hostname) return;
+      box.classList.add('active');
+    });
+    window.addEventListener('pageshow', function () { box.classList.remove('active'); });
+  })();
+
   /* ---------- 主题切换 ---------- */
   var html = document.documentElement;
   var toggle = document.getElementById('toggle-mode');
