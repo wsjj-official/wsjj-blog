@@ -1,0 +1,19 @@
+{{- /* 站内搜索用的索引：/index.json （只含文章，字段尽量小） */ -}}
+{{- $tagNames := hugo.Data.tag_names | default dict -}}
+{{- $catNames := hugo.Data.category_names | default dict -}}
+{{- $posts := (where site.RegularPages "Section" "archives").ByDate.Reverse -}}
+[{{ range $i, $p := $posts }}
+  {{- if $i }},{{ end -}}
+  {{- $tags := slice -}}
+  {{- range $p.Params.tags }}{{ $tags = $tags | append (index $tagNames . | default .) }}{{ end -}}
+  {{- $cats := slice -}}
+  {{- range $p.Params.categories }}{{ $cats = $cats | append (index $catNames . | default .) }}{{ end -}}
+  {{- dict
+      "title" $p.Title
+      "url" $p.RelPermalink
+      "date" ($p.Date.Format "2006-01-02")
+      "tags" $tags
+      "cats" $cats
+      "text" ($p.Plain | truncate 240)
+      | jsonify -}}
+{{- end }}]

@@ -4,6 +4,7 @@
 #        /categories/<slug>、/tags/<slug>），保护搜索引擎已有收录。
 # ============================================================================
 
+theme = 'dream2-plus'
 baseURL = 'https://www.wsjj.top/'
 title = '网笙久久的博客'
 locale = 'zh-cn'
@@ -48,6 +49,7 @@ buildFuture = true
     # 代码高亮走 CSS 类，主题文件在 static/css/syntax.css
     noClasses = false
     codeFences = true
+    # 没写语言的代码块也尝试推断语言，否则 Hugo 只输出裸 <pre>，完全不上色
     guessSyntax = true
     lineNos = false
     style = 'monokai'
@@ -123,7 +125,7 @@ buildFuture = true
   #   旧站：modelId=1 / modelTexturesId=53（api 1 基）-> 本站 modelId=0 / 索引 52（0 基）
   [params.live2d]
     enable = true
-    cdnPath = 'live2d/models/'
+    cdnPath = '/live2d/models/'
     modelId = 0
     modelTexturesId = 52
     # 右侧小工具：小游戏 / 换模型 / 换衣服 / 截图 / 关于 / 关掉

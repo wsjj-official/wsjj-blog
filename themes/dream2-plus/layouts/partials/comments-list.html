@@ -1,0 +1,40 @@
+﻿{{- /* 静态评论：来自 Halo 数据库的评论/回复，按文章 slug 渲染 */ -}}
+{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+{{- $key := cond (eq .Section "archives") $slug (printf "page:%s" $slug) -}}
+{{- $thread := index (where hugo.Data.comments "slug" $key) 0 -}}
+{{- with $thread }}
+<section class="comments card" id="comments">
+  <h2 class="comments-title">历史评论<span class="comments-count">{{ .count }}</span></h2>
+  <ul class="comment-list">
+    {{- range .items }}
+    <li class="comment">
+      <img class="comment-avatar" src="{{ .avatar | default (partial "avatar-url.html" .) }}" alt="{{ .author }}" loading="lazy">
+      <div class="comment-main">
+        <div class="comment-meta">
+          {{- if .website }}<a href="{{ .website }}" target="_blank" rel="noopener nofollow">{{ .author }}</a>
+          {{- else }}<strong>{{ .author }}</strong>{{ end }}
+          {{- if .admin }}<span class="comment-badge">博主</span>{{ end }}
+          <time datetime="{{ .time }}">{{ .time }}</time>
+        </div>
+        <div class="comment-body">{{ .html | safeHTML }}</div>
+        {{- with .replies }}
+        <ul class="comment-replies">
+          {{- range . }}
+          <li>
+            <div class="comment-meta">
+              <strong>{{ .author }}</strong>
+              {{- if .admin }}<span class="comment-badge">博主</span>{{ end }}
+              <time datetime="{{ .time }}">{{ .time }}</time>
+            </div>
+            <div class="comment-body">{{ .html | safeHTML }}</div>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="comments-note">以上为旧站历史评论（已归档，迁移自 Halo 数据库）。新的留言可通过邮件或 GitHub Issue 联系。</p>
+</section>
+{{- end }}

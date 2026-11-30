@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="card widget search-page">
+  <div class="card-title"><i class="card-title-label ri-search-line"></i><span>搜索</span></div>
+  <div class="card-content">
+    <form id="search-form" onsubmit="return false;">
+      <input id="search-page-input" class="input" type="search" placeholder="输入关键词，支持空格分词" autocomplete="off">
+    </form>
+    <div id="search-page-results" class="search-page-results"></div>
+  </div>
+</div>
+<script src="/js/searchpage.js" defer></script>
+{{ end }}

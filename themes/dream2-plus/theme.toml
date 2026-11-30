@@ -1,0 +1,16 @@
+name = "Dream2 Plus"
+license = "MIT"
+licenselink = "https://github.com/hcjike/halo-theme-dream2.0-plus"
+description = "Halo 主题 Dream2.0 Plus 的 Hugo 移植版：三栏布局、侧栏小组件、Live2D、音乐播放器、目录跳转、代码高亮双主题。"
+homepage = "https://github.com/wsjj-official/wsjj-blog"
+tags = ["blog", "dark mode", "live2d", "toc"]
+features = ["blog", "search", "comments", "music", "live2d"]
+min_version = "0.120.0"
+
+[author]
+  name = "网笙久久"
+  homepage = "https://www.wsjj.top"
+
+[original]
+  author = "hcjike"
+  homepage = "https://github.com/hcjike/halo-theme-dream2.0-plus"

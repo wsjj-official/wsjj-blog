@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="card archive-head">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <p class="archive-desc">{{ with .Description }}{{ . }}{{ else }}随手拍与截图{{ end }}</p>
+</div>
+{{- $photos := hugo.Data.photos }}
+{{- $groups := slice }}
+{{- range $photos }}{{ $groups = $groups | append (.group | default "default") }}{{ end }}
+{{- $groups = uniq $groups }}
+{{- range $groups }}
+{{- $g := . }}
+<div class="card widget photos-group">
+  <div class="widget-title"><i class="ri-image-line"></i>{{ if eq $g "default" }}图集{{ else }}{{ $g }}{{ end }}</div>
+  <div class="photos-grid">
+    {{- range where $photos "group" $g }}
+    <a class="photo-item" href="{{ .url }}" data-fancybox="{{ $g }}" title="{{ .description }}">
+      <img src="{{ .cover | default .url }}" alt="{{ .description | default .name }}" loading="lazy">
+      <span class="photo-name">{{ .name }}</span>
+    </a>
+    {{- end }}
+  </div>
+</div>
+{{- end }}
+{{- with .Content }}<div class="card widget">{{ . }}</div>{{ end }}
+{{ end }}

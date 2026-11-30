@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+{{- $d := site.Data.dream2plus -}}
+{{- $style := $d.basic_style -}}
+<html lang="zh-CN" class="{{ $style.theme_style | default "default" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  {{ partial "theme-config.html" . }}
+  {{ partial "navbar.html" . }}
+  {{- if and .IsHome (ne (printf "%v" $style.enable_banner) "false") }}
+  {{ partial "banner.html" . }}
+  {{- end }}
+  <section class="section">
+    <div class="container {{ if ne $style.sidebar_column "all" }}two-column{{ end }} dream2-container-content-main">
+      <div class="columns">
+        <div class="column column-main pjax">
+          {{ block "main" . }}{{ end }}
+        </div>
+        {{- if ne $style.sidebar_column "only-right" }}{{ partial "sidebar.html" (dict "pos" "left" "page" .) }}{{ end }}
+        {{- if ne $style.sidebar_column "only-left" }}{{ partial "sidebar.html" (dict "pos" "right" "page" .) }}{{ end }}
+      </div>
+    </div>
+  </section>
+  {{ partial "actions.html" . }}
+  {{ partial "footer.html" . }}
+  {{ partial "live2d.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

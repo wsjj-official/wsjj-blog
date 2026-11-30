@@ -1,0 +1,49 @@
+{{- $t := site.Params.twikoo -}}
+{{- $js := $t.jsUrl | default "https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js" -}}
+{{- if not (hasPrefix $js "http") }}{{ $js = $js | relURL }}{{ end -}}
+<div class="card widget comments" id="comments"
+     data-env="{{ $t.envId }}"
+     data-path-origin="{{ $t.pathOrigin }}"
+     {{- with $t.region }} data-region="{{ . }}"{{ end }}>
+  <div class="card-title"><i class="card-title-label ri-chat-3-line"></i><span>评论</span></div>
+  <div class="card-content">
+    <div id="tcomment"></div>
+  </div>
+</div>
+<script src="{{ $js }}" defer></script>
+<script>
+  (function () {
+    var box = document.getElementById('comments');
+    if (!box) return;
+    var envId = box.getAttribute('data-env') || '';
+    var region = box.getAttribute('data-region') || '';
+    var done = false;
+
+    function start() {
+      if (done) return;
+      if (typeof window.twikoo === 'undefined' || !window.twikoo.init) {
+        setTimeout(start, 300);
+        return;
+      }
+      done = true;
+      // 评论按完整地址分组：https://www.wsjj.top/archives/15
+      var origin = box.getAttribute('data-path-origin') || window.location.origin;
+      var path = origin + (window.location.pathname.replace(/\/+$/, '') || '/');
+      var cfg = { envId: envId, el: '#tcomment', path: path };
+      if (region) cfg.region = region;
+      try {
+        window.twikoo.init(cfg);
+        document.documentElement.setAttribute('data-twikoo', 'ok');
+      } catch (e) {
+        document.documentElement.setAttribute('data-twikoo', 'error:' + e.message);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start, { once: true });
+      window.addEventListener('load', start, { once: true });
+    } else {
+      start();
+    }
+  })();
+</script>

@@ -1,0 +1,43 @@
+﻿{{- $d := site.Data.dream2plus -}}
+{{- $info := $d.basic_info -}}
+{{- $style := $d.basic_style -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="{{ $style.theme_color | default "#50bfff" }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{ partial "favicon.html" . }}
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('dream2-theme');
+      if (!t) {
+        var sys = '{{ $style.default_theme | default "system" }}';
+        if (sys === 'dark') t = 'night';
+        else if (sys === 'light') t = 'light';
+        else t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+      }
+      document.documentElement.classList.add(t === 'night' ? 'night' : 'light');
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="stylesheet" href="/assets/css/remixicon.min.css?v=1.26.1">
+<link rel="stylesheet" href="/assets/css/theme.min.css?v=1.26.1">
+<link rel="stylesheet" href="/assets/css/style.min.css?v=1.26.1">
+{{- if .IsPage }}
+<link rel="stylesheet" href="/assets/css/post.min.css?v=1.26.1">
+{{- end }}
+<link rel="stylesheet" href="/assets/lib/aplayer@1.10.1/APlayer.min.css?v=1.26.1">
+<link rel="stylesheet" href="/css/dream2-custom.css">
+<link rel="stylesheet" href="/css/chroma.css">
+{{- if $info.lazy_enable }}
+<link rel="stylesheet" href="/assets/lib/qmsg/qmsg.min.css?v=1.26.1">
+{{- end }}

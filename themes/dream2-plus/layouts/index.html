@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $d := site.Data.dream2plus -}}
+{{- $style := $d.basic_style -}}
+{{- if and $style.carousel_open $style.carousel_options }}
+<div class="card widget swiper">
+  <div class="swiper-wrapper">
+    {{- range $style.carousel_options }}
+    <a class="swiper-slide bg-shadow cover-image" style="background-image:url('{{ .image }}')" href="{{ .url }}" target="{{ .target | default "_self" }}" aria-label="{{ .title }}" title="{{ .title }}">
+      <div class="swiper-slide-details" data-swiper-parallax="200" data-swiper-parallax-duration="600">
+        <p class="swiper-slide-details-title">{{ .title }}</p>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+{{- end }}
+{{- with $d.basic_info.index_inform }}
+<div class="card tips brightness">{{ . }}</div>
+{{- end }}
+{{- $pages := where site.RegularPages "Section" "archives" }}
+{{- $pages = where $pages "Params.draft" "!=" true }}
+{{- $pag := .Paginate $pages }}
+{{- range $pag.Pages }}
+{{ partial "post-card.html" . }}
+{{- end }}
+{{ partial "pagination.html" . }}
+{{ end }}

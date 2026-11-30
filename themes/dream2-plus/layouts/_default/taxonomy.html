@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="card archive-head">
+  <h1 class="archive-title">{{ .Title }}</h1>
+  <p class="archive-desc">共 {{ len .Pages }} 篇文章</p>
+</div>
+{{- range .Pages }}
+{{ partial "post-card.html" . }}
+{{- end }}
+{{ partial "pagination.html" . }}
+{{ end }}

@@ -1,0 +1,55 @@
+{{- $d := site.Data.dream2plus -}}
+{{- $info := $d.basic_info -}}
+{{- $style := $d.basic_style -}}
+{{- $nav := hugo.Data.navicons -}}
+<header class="navbar{{ if $info.header_fixed }} fixed{{ end }}">
+  <div class="navbar-above">
+    <div class="container">
+      <i class="ri-list-unordered navbar-slideicon"></i>
+      <a class="navbar-item logo-title" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}" title="{{ site.Title }}">
+        <img class="logo-img" src="{{ site.Params.logo }}" alt="{{ site.Title }}" height="28" width="auto">
+        <img class="logo-img-dark" src="{{ $info.night_logo | default site.Params.logo }}" alt="{{ site.Title }}" height="28" width="auto">
+      </a>
+      <nav class="navbar-nav active-animate">
+        {{- range $nav }}
+        <a class="item" href="{{ .href | relURL }}" aria-label="{{ .label }}" title="{{ .label }}">{{ .svg | safeHTML }}{{ .text }}</a>
+        {{- end }}
+      </nav>
+      <div class="navbar-search">
+        <form data-pjax class="navbar-search" method="get" action="{{ "/search/" | relURL }}">
+          <input id="box-search-content-input" autocomplete="off" placeholder="搜索内容..." name="keyword" value="" class="input" type="text">
+          <button type="submit" class="submit" aria-label="搜索" title="搜索"><i class="ri-search-line"></i></button>
+          <span class="icon"></span>
+          <nav class="result"></nav>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="navbar-slideout">
+    <div class="navbar-slideout-wrap">
+      <div class="navbar-slideout-author">
+        <img width="50" height="50" src="{{ site.Params.avatar | relURL }}" alt="{{ site.Params.author }}" class="avatar">
+        <div class="info">
+          <p class="link">{{ site.Params.author }}</p>
+          <p class="motto">{{ $d.sidebar.color_character }}</p>
+        </div>
+      </div>
+      <ul class="navbar-slideout-menu">
+        <li class="item"><div><i class="ri-edit-circle-line"></i><span>累计撰写 <strong>{{ len (where site.RegularPages "Section" "archives") }}</strong> 篇文章</span></div></li>
+        <li class="item"><div><i class="ri-apps-line"></i><span>累计创建 <strong>{{ len site.Taxonomies.categories }}</strong> 个分类</span></div></li>
+        <li class="item"><div><i class="ri-price-tag-2-line"></i><span>累计创建 <strong>{{ len site.Taxonomies.tags }}</strong> 个标签</span></div></li>
+      </ul>
+      <ul class="navbar-slideout-menu not-toc">
+        <li>
+          <div class="link panel">
+            <span>导航</span>
+            {{- range $nav }}
+            <a class="item" href="{{ .href | relURL }}"><i class="ri-arrow-right-s-line"></i>{{ .label }}</a>
+            {{- end }}
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="navbar-mask"></div>
+</header>

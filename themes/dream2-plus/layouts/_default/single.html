@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- $cover := .Params.cover -}}
+{{- if not $cover }}{{ $cover = site.Data.dream2plus.post.default_thumbnail }}{{ end -}}
+<div class="card widget post-header">
+  <div class="cover-image">
+    <img class="cover-image" alt="{{ .Title }}" src="{{ $cover }}">
+    <div class="category">
+      {{- with .GetTerms "categories" }}{{ range . }}<a href="{{ .RelPermalink }}" aria-label="{{ .LinkTitle }}" title="{{ .LinkTitle }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}&nbsp;
+    </div>
+    <div class="details">
+      <h1 class="title">{{ .Title }}</h1>
+      <div class="meta">
+        <ul class="breadcrumb">
+          <li><i class="ri-time-line"></i>{{ .Date.Format "2006-01-02" }}</li>
+          <li><i class="ri-timer-line"></i>{{ .ReadingTime }}分钟</li>
+          {{- with .GetTerms "tags" }}<li><i class="ri-price-tag-3-line"></i>{{ range first 3 . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</li>{{ end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-content main">
+    <div class="main-content article" id="post-content">
+      {{ .Content }}
+    </div>
+  </div>
+</div>
+{{- if site.Data.dream2plus.post.enable_copyright }}
+<div class="card copyright-card">
+  <div class="copyright-body">
+    <p>本文链接：<a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
+    <p>许可协议：<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener nofollow">CC BY 4.0</a></p>
+  </div>
+</div>
+{{- end }}
+<div class="card post-share" data-url="{{ .Permalink }}" data-title="{{ .Title }}">
+  <div class="card-title"><i class="card-title-label ri-share-line"></i><span>分享</span></div>
+  <div class="share-row">
+    <a class="share-item" data-share="weibo" href="javascript:;" title="微博"><i class="ri-weibo-fill"></i>微博</a>
+    <a class="share-item" data-share="qq" href="javascript:;" title="QQ"><i class="ri-qq-fill"></i>QQ</a>
+    <a class="share-item" data-share="qzone" href="javascript:;" title="QQ空间"><i class="ri-qzone-fill"></i>QQ空间</a>
+    <a class="share-item" data-share="wechat" href="javascript:;" title="微信"><i class="ri-wechat-fill"></i>微信</a>
+    <a class="share-item" data-share="douban" href="javascript:;" title="豆瓣"><i class="ri-douban-fill"></i>豆瓣</a>
+    <a class="share-item" data-share="copy" href="javascript:;" title="复制链接"><i class="ri-link"></i>复制链接</a>
+  </div>
+</div>
+{{- with site.Params.donate }}
+{{- if or .wechat .alipay }}
+<div class="card donate-card">
+  <div class="card-title"><i class="card-title-label ri-heart-3-line"></i><span>赞赏作者</span></div>
+  <div class="card-content">
+    <div class="donate-body">
+      {{- with .wechat }}<div class="qr-item"><img src="{{ . }}" alt="微信收款码"><div>微信</div></div>{{ end }}
+      {{- with .alipay }}<div class="qr-item"><img src="{{ . }}" alt="支付宝收款码"><div>支付宝</div></div>{{ end }}
+    </div>
+  </div>
+</div>
+{{- end }}
+{{- end }}
+<div class="card post-nav">
+  <div class="post-nav-item prev">
+    {{- with .PrevInSection }}<span>上一篇</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span>上一篇</span><span>没有了</span>{{ end }}
+  </div>
+  <div class="post-nav-item next">
+    {{- with .NextInSection }}<span>下一篇</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span>下一篇</span><span>没有了</span>{{ end }}
+  </div>
+</div>
+{{ partial "comments.html" . }}
+{{ end }}
