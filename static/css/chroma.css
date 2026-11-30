@@ -127,3 +127,10 @@ html.night .highlight .nt { color: #7fdbca; }
 }
 .main-content.article pre { position: relative; }
 .main-content.article pre:hover .copy-code { opacity: 1; }
+
+
+/* 代码块内文字颜色（强制，避免被行内 code 的主题色规则串到） */
+html:not(.night) .main-content.article pre code,
+html:not(.night) .main-content.article .highlight pre code { color: #24292f !important; }
+html.night .main-content.article pre code,
+html.night .main-content.article .highlight pre code { color: #d7dae0 !important; }
