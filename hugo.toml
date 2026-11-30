@@ -48,6 +48,7 @@ buildFuture = true
     # 代码高亮走 CSS 类，主题文件在 static/css/syntax.css
     noClasses = false
     codeFences = true
+    guessSyntax = true
     lineNos = false
     style = 'monokai'
   [markup.tableOfContents]
