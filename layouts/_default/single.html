@@ -42,7 +42,5 @@
     {{- with .NextInSection }}<span>下一篇</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<span>下一篇</span><span>没有了</span>{{ end }}
   </div>
 </div>
-<div class="card comments-card">
-  {{ partial "comments.html" . }}
-</div>
+{{ partial "comments.html" . }}
 {{ end }}

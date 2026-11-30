@@ -214,3 +214,53 @@ html.night .main-content.article .highlight .mi, html.night .main-content.articl
 #search-page-input:focus { outline: 2px solid var(--theme); outline-offset: 1px; }
 /* 搜索页打开时隐藏默认 outline */
 .search-page .card-content { padding-top: .2rem; }
+
+
+/* 强制暗色代码块（主题 post.min.css 的浅色底优先级更高） */
+html.night .main-content.article .highlight,
+html.night .main-content.article .highlight pre,
+html.night .main-content.article .highlight code,
+html.night .main-content.article pre,
+html.night .main-content.article code {
+  background-color: #1b1e28 !important;
+  color: #d7dae0 !important;
+}
+html.light .main-content.article .highlight,
+html.light .main-content.article .highlight pre,
+html.light .main-content.article .highlight code {
+  background-color: #f7f8fa !important;
+  color: #24292f !important;
+}
+/* 页脚徽章 */
+.footer-badges { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+.footer-badges img { display: block; }
+
+
+
+/* ================= Twikoo 原生界面（只做最少干预，保证输入框/按钮正常） ================= */
+.comments .card-content { padding: .4rem 0 0; }
+#twikoo { color: inherit; }
+#twikoo .tk-comments-title, #twikoo .tk-nick, #twikoo .tk-content { color: inherit !important; }
+#twikoo .tk-comment { border-bottom: 1px solid rgba(127,127,127,.14) !important; }
+#twikoo textarea, #twikoo input { color: inherit !important; }
+html.light #twikoo textarea, html.light #twikoo input { background: #fff !important; }
+html.night #twikoo textarea, html.night #twikoo input { background: #232734 !important; border-color: #343a4a !important; }
+#twikoo .tk-send-btn, #twikoo .el-button--primary { background: var(--theme) !important; border-color: var(--theme) !important; color: #fff !important; border-radius: 6px; }
+#twikoo .tk-content img { max-width: 100%; border-radius: 6px; }
+#twikoo .tk-avatar { border-radius: 50%; }
+
+
+/* Twikoo 的工具栏行被主题的 .card 通用按钮样式染色，单独复位 */
+#twikoo .tk-row-actions-start,
+#twikoo .tk-row-actions-start *,
+#twikoo .tk-row,
+#twikoo .tk-toolbar,
+#twikoo .tk-actions { background: transparent !important; color: inherit !important; border: 0 !important; box-shadow: none !important; }
+#twikoo .tk-emoji-icon svg { fill: currentColor; }
+
+
+/* 评论框超出卡片右侧（发送按钮被裁）修正 */
+#twikoo { max-width: 100%; box-sizing: border-box; }
+#twikoo .tk-submit, #twikoo .tk-row, #twikoo .tk-comments { max-width: 100%; }
+#twikoo .tk-row-actions-start { flex-wrap: wrap; }
+#twikoo .el-textarea__inner { max-width: 100%; box-sizing: border-box; }

@@ -2,7 +2,7 @@
 {{- $info := $d.basic_info -}}
 <footer class="footer">
   <div class="container">
-    <ul class="footer-container footer-center">
+    <ul class="footer-container{{ if $info.footer_center }} footer-center{{ end }}">
       <li>
         <a class="logo-title" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}" title="{{ site.Title }}">
           <img class="logo-img" src="{{ site.Params.logo }}" alt="{{ site.Title }}" height="28">
@@ -13,25 +13,33 @@
         <div class="icon-spot">
           <span class="webCopyright">© {{ now.Format "2006" }} </span>
           <a class="record" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}" title="{{ site.Title }}">{{ site.Title }}</a>
-          <span class="mobile_line">Powered by <span class="footer-copyright"><a class="powered" href="https://gohugo.io/" target="_blank" aria-label="Hugo">Hugo</a> &amp; <a class="powered" href="https://github.com/hcjike/halo-theme-dream2.0-plus" target="_blank" aria-label="Dream2.0 Plus">Dream2 Plus</a></span></span>
+          <span class="mobile_line">Powered by <span class="footer-copyright"><a class="powered" href="https://gohugo.io/" target="_blank" rel="noopener" aria-label="Hugo">Hugo</a> &amp; <a class="powered" href="https://github.com/hcjike/halo-theme-dream2.0-plus" target="_blank" rel="noopener" aria-label="Dream2.0 Plus">Dream2 Plus</a></span></span>
         </div>
         <div class="icon-spot">
           {{- with $info.record_number }}
-          <a class="record" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer nofollow" aria-label="{{ . }}" title="{{ . }}">
-            <img src="/assets/img/ba.webp" alt="备案" style="vertical-align:text-top;width:1.2em;margin-right:4px">{{ . }}
+          <a class="record" aria-label="{{ . }}" title="{{ . }}" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer nofollow">
+            <img src="/assets/img/ba.webp" height="auto" width="auto" alt="备案" style="vertical-align:text-top;width:1.2em;margin-right:4px">{{ . }}
           </a>
           {{- end }}
           {{- with $info.record_number_ps }}
-          <a class="record mobile_line" href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" rel="noopener noreferrer nofollow" aria-label="{{ . }}" title="{{ . }}">
-            <img src="/assets/img/ga.webp" alt="公网安备" style="vertical-align:text-top;width:1.2em;margin-right:4px">{{ . }}
+          <a class="record mobile_line" aria-label="{{ . }}" title="{{ . }}" href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" rel="noopener noreferrer nofollow">
+            <img src="/assets/img/ga.webp" height="auto" width="auto" alt="公网安备" style="vertical-align:text-top;width:1.2em;margin-right:4px">{{ . }}
           </a>
           {{- end }}
         </div>
         <div class="icon-spot">
           <span class="record websiteDate" data-since="{{ $info.website_time }}">建站<span class="stand" data-since-days>0</span>天</span>
           {{- if $info.show_visit }}
-          <span class="record">访问 <span id="busuanzi_value_site_pv">-</span> 次 · 访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
+          <span class="record mobile_line">访问 <span id="busuanzi_value_site_pv">-</span> 次 · 访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
           {{- end }}
+        </div>
+        <div class="icon-spot footer-badges">
+          <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
+            <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
+          </a>
+          <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
+            <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
+          </a>
         </div>
       </li>
     </ul>
