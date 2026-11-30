@@ -12,7 +12,7 @@
       <li>
         <div class="icon-spot">
           <span class="webCopyright">© {{ now.Format "2006" }} </span>
-          <a class="record" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}" title="{{ site.Title }}">{{ site.Title }}</a>
+          <a class="record" href="{{ "/" | relURL }}" rel="noopener noreferrer nofollow" aria-label="{{ site.Title }}" title="{{ site.Title }}">{{ site.Title }}</a>
           <span class="mobile_line">Powered by <span class="footer-copyright"><a class="powered" href="https://gohugo.io/" target="_blank" rel="noopener" aria-label="Hugo">Hugo</a> &amp; <a class="powered" href="https://github.com/hcjike/halo-theme-dream2.0-plus" target="_blank" rel="noopener" aria-label="Dream2.0 Plus">Dream2 Plus</a></span></span>
         </div>
         <div class="icon-spot">
@@ -30,26 +30,24 @@
         <div class="icon-spot">
           <span class="record websiteDate" data-since="{{ $info.website_time }}">建站<span class="stand" data-since-days>0</span>天</span>
           {{- if $info.show_visit }}
-          <span class="record mobile_line">访问 <span id="busuanzi_value_site_pv">-</span> 次 · 访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
+          <span class="record mobile_line">
+            <span id="busuanzi_container_site_uv" style="display:none"><i class="ri-account-circle-line" aria-hidden="true"></i><span class="stand" id="busuanzi_value_site_uv">0</span>访客</span>
+            <span id="busuanzi_container_site_pv" style="display:none"><i class="ri-pie-chart-line" aria-hidden="true"></i><span class="stand" id="busuanzi_value_site_pv">0</span>访问</span>
+          </span>
           {{- end }}
         </div>
-        <div class="icon-spot footer-cloud">
-          <a class="record" href="{{ $info.cloud_by_url }}" target="_blank" rel="noopener nofollow" title="腾讯云">
-            {{- with $info.cloud_by_logo }}<img class="cloud-logo" src="{{ . }}" alt="腾讯云">{{ end }}腾讯云
-          </a>
-          <a class="record mobile_line" href="{{ $info.cdn_by_url }}" target="_blank" rel="noopener nofollow" title="又拍云">
-            {{- with $info.cdn_by_logo }}<img class="cloud-logo" src="{{ . }}" alt="又拍云">{{ end }}又拍云
-          </a>
-          <span class="record footer-speed" data-speed>页面加载中…</span>
+        <div class="icon-spot">
+          <span>本站由<a class="cloud-driven" target="_blank" rel="noopener noreferrer nofollow" href="{{ $info.cloud_by_url }}" aria-label="云服务商" title="云服务商"><img height="auto" width="auto" alt="云服务商" src="{{ $info.cloud_by_logo }}"></a>提供云服务</span>
+          <span class="mobile_line">本站由<a class="cloud-driven" target="_blank" rel="noopener noreferrer nofollow" href="{{ $info.cdn_by_url }}" aria-label="加速服务" title="加速服务"><img height="auto" width="auto" alt="加速服务" src="{{ $info.cdn_by_logo }}"></a>提供加速服务</span>
         </div>
-        <div class="icon-spot footer-badges">
-          <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
-            <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
-          </a>
-          <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
-            <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
-          </a>
-        </div>
+      </li>
+      <li class="footer-badges">
+        <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
+          <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
+        </a>
+        <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
+          <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
+        </a>
       </li>
     </ul>
   </div>

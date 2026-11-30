@@ -36,7 +36,6 @@
         {{- range $sb.custom_options }}
         <a class="level-item" href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener nofollow"><i class="{{ .icon }}"></i></a>
         {{- end }}
-        <a class="level-item" href="{{ "/index.xml" | relURL }}" title="RSS" aria-label="RSS"><i class="ri-rss-line"></i></a>
       </div>
       {{- with $sb.profile_theme_button }}
       {{- $p := split . "|" }}

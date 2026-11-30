@@ -272,3 +272,11 @@ html.night #twikoo textarea, html.night #twikoo input { background: #232734 !imp
 .pjax-animation-container .planet-3 { top: auto; bottom: 18px; left: 50%; background: #a5d6a7; }
 .pjax-animation-container .sun { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--theme); box-shadow: 0 0 24px var(--theme); }
 @keyframes orbit-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+/* 页脚：徽章作为最后一个 li，靠右浮动（与主题一致） */
+.footer-container > li.footer-badges { float: right; display: inline-flex; align-items: center; gap: .6rem; }
+.footer-container > li.footer-badges img { display: block; }
+@media (max-width: 768px) {
+  .footer-container > li.footer-badges { float: none; justify-content: center; margin-top: .6rem; }
+}
+/* Live2D 与页脚不重叠 */
+#waifu { z-index: 90; }

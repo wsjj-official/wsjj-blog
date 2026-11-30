@@ -21,6 +21,67 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   })();
 
+  /* ---------- 顶部加载进度条 ---------- */
+  (function () {
+    if (!window.NProgress) return;
+    NProgress.configure({ showSpinner: false });
+    if (document.readyState !== 'complete') {
+      NProgress.start();
+      window.addEventListener('load', function () { NProgress.done(); });
+    }
+  })();
+
+  /* ---------- 鼠标星尘跟随（原主题 cursor_move = fairyDustCursor） ---------- */
+  (function () {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'fairy-dust';
+    canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9998';
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var dots = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    var last = 0;
+    document.addEventListener('mousemove', function (e) {
+      var now = Date.now();
+      if (now - last < 25) return;
+      last = now;
+      var theme = getComputedStyle(document.documentElement).getPropertyValue('--theme').trim() || '#50bfff';
+      for (var i = 0; i < 2; i++) {
+        dots.push({
+          x: e.clientX + (Math.random() - .5) * 8,
+          y: e.clientY + (Math.random() - .5) * 8,
+          r: Math.random() * 2.4 + .8,
+          life: 1,
+          color: theme
+        });
+      }
+      if (dots.length > 120) dots.splice(0, dots.length - 120);
+    });
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = dots.length - 1; i >= 0; i--) {
+        var d = dots[i];
+        d.life -= 0.02;
+        d.y += 0.6;
+        d.x += (Math.random() - .5) * 0.6;
+        if (d.life <= 0) { dots.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, d.life);
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r * d.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    })();
+  })();
+
   /* ---------- 页脚加载耗时 ---------- */
   (function () {
     var el = document.querySelector('[data-speed]');
