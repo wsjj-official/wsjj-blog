@@ -1,10 +1,10 @@
-{{- /* 静态评论：来自 Halo 数据库的评论/回复，按文章 slug 渲染 */ -}}
+﻿{{- /* 静态评论：来自 Halo 数据库的评论/回复，按文章 slug 渲染 */ -}}
 {{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
 {{- $key := cond (eq .Section "archives") $slug (printf "page:%s" $slug) -}}
 {{- $thread := index (where hugo.Data.comments "slug" $key) 0 -}}
 {{- with $thread }}
 <section class="comments card" id="comments">
-  <h2 class="comments-title">评论<span class="comments-count">{{ .count }}</span></h2>
+  <h2 class="comments-title">历史评论<span class="comments-count">{{ .count }}</span></h2>
   <ul class="comment-list">
     {{- range .items }}
     <li class="comment">

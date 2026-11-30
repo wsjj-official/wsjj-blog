@@ -55,6 +55,10 @@ buildFuture = true
     ordered = false
     startLevel = 2
 
+# 首页额外输出 /index.json 供站内搜索使用
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
 [params]
   description = '网笙久久的个人博客，记录 Linux、运维、容器与云原生、虚拟化、数据库、AI 折腾笔记。'
   subtitle = 'WangShengJJのBlog'
@@ -63,6 +67,8 @@ buildFuture = true
   # 作者头像：放在 assets/images/ 下，构建时自动缩到 176px（原图 1200x1200，666KB 太大）
   avatar = 'images/touxiang.png'
   logo = 'https://cos.wsjj.top/halo/logo3.png'
+  # 浏览器标签图标（touxiang.png，构建时自动缩成 32/64/192/180）
+  favicon = 'images/touxiang.png'
   email = '2644373507@qq.com'
   github = 'https://github.com/wsjj-official'
   bilibili = 'https://space.bilibili.com/219606508'
@@ -71,12 +77,14 @@ buildFuture = true
   police = '蒙公网安备 15078102000284号'
   policeUrl = 'https://beian.mps.gov.cn/#/query/webSearch?code=15078102000284'
 
-  # 评论系统（旧站用的是 Twikoo）。填好 envId 后把 enable 改成 true 即可。
+  # 评论系统：你自己服务器上的 Twikoo（Docker + openresty 反代）
   [params.twikoo]
-    enable = false
-    envId = ''
+    enable = true
+    envId = 'https://twikoo.wsjj.top'
     region = ''
-    jsUrl = 'https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js'
+    # 客户端脚本自托管（static/js/twikoo.all.min.js），国内不依赖 jsdelivr
+    jsUrl = 'js/twikoo.all.min.js'
+    lang = 'zh-CN'
 
   # 随机音乐播放器：沿用旧站 Dream2 Plus 的「音乐模块」配置
   #   music_mode = playlist / netease_playlist_id = 8043180114

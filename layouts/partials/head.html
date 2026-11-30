@@ -34,8 +34,7 @@
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
-<link rel="icon" href="{{ site.Params.logo }}">
-<link rel="apple-touch-icon" href="{{ site.Params.logo }}">
+{{ partial "favicon.html" . }}
 
 <script>
   (function () {
@@ -53,18 +52,16 @@
 <link rel="stylesheet" href="{{ $syntax.RelPermalink }}" integrity="{{ $syntax.Data.Integrity }}">
 
 {{- if .IsPage }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ .Title | jsonify }},
-  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-  "author": { "@type": "Person", "name": {{ (site.Params.author) | jsonify }} },
-  "publisher": { "@type": "Organization", "name": {{ site.Title | jsonify }} },
-  "mainEntityOfPage": "{{ .Permalink }}",
-  {{- with .Params.cover }}"image": {{ . | jsonify }},{{ end }}
-  "description": {{ $desc | jsonify }}
-}
-</script>
+{{- $ld := dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "author" (dict "@type" "Person" "name" site.Params.author)
+      "publisher" (dict "@type" "Organization" "name" site.Title)
+      "mainEntityOfPage" .Permalink
+      "description" $desc -}}
+{{- with .Params.cover }}{{ $ld = merge $ld (dict "image" .) }}{{ end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- end }}

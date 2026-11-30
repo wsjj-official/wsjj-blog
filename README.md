@@ -108,6 +108,11 @@ static/live2d/            Live2D 看板娘：waifu.css / waifu-tips.js / live2d.
 static/live2d/models/     自托管模型（fghrsh 结构：model_list.json + model/<名字>/）
 tools/fetch_live2d_models.py  从上游拉模型到 static/live2d/models/（可只下指定模型）
 layouts/partials/live2d.html 看板娘挂载点（配置在 hugo.toml 的 [params.live2d]）
+layouts/partials/comments.html Twikoo 评论挂载点（envId 在 [params.twikoo]）
+layouts/partials/favicon.html 浏览器标签图标（touxiang.png → 32/64/192/180）
+layouts/index.json        站内搜索索引（/index.json，220 篇，约 145KB）
+static/js/search.js       站内搜索前端（/ 或 Ctrl+K 唤出）
+static/js/twikoo.all.min.js  Twikoo 客户端（自托管，1.6.44）
 static/CNAME              GitHub Pages 自定义域名
 static/upload/            备份里留存的本地图片（头像、字体等）
 .github/workflows/        GitHub Actions 自动部署
@@ -330,3 +335,52 @@ python tools\check_urls.py                                           # 校验 UR
 ```
 
 脚本会读取每篇文章 front matter 里的 `permalink` 作为 slug，并按 `data/*.yaml` 把分类/标签名换成旧站 slug。
+
+## 十、评论（Twikoo，自建）
+
+服务器上用的是 Docker 版 Twikoo，反代地址 `https://twikoo.wsjj.top`。
+
+### 容器改成开机自启
+
+```bash
+# 查看状态（原来 RestartPolicy 是 no，所以重启后要手动起）
+docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' twikoo
+
+# 改成 unless-stopped（不会影响正在跑的容器和数据）
+docker update --restart unless-stopped twikoo
+```
+
+实测结果：
+
+```
+容器 twikoo (imaegoo/twikoo)  →  restart=unless-stopped
+数据目录 /root/data ←→ /app/data（bind mount，重启/重建都不丢）
+反代 POST https://twikoo.wsjj.top → 200，客户端版本 1.6.44
+```
+
+> `unless-stopped` 和 `always` 的区别：手动 `docker stop` 之后，`unless-stopped` 不会在重启时把它拉起来，
+> 更适合"我自己停的时候别自动起"的场景。同机其它容器（openresty / mysql / halo）本来就是 `always`。
+
+### 博客侧配置
+
+```toml
+[params.twikoo]
+  enable = true
+  envId = 'https://twikoo.wsjj.top'
+  jsUrl = 'js/twikoo.all.min.js'   # 客户端自托管，不依赖 jsdelivr
+```
+
+- `path` 用 `window.location.pathname` 去掉结尾斜杠（`/archives/5/` → `/archives/5`），与旧站路径一致；
+- 历史评论（Halo 导出的）仍以静态块显示在 Twikoo 上方，标题是「历史评论」，新的在「发表评论」；
+- openresty 那边把 `Access-Control-Allow-Origin` 回显成请求来源，所以 http://localhost 也能本地联调；
+  想收紧的话可以在反代里改成白名单（只放 `https://www.wsjj.top`）。
+
+## 十一、站内搜索
+
+纯前端实现，不依赖第三方搜索服务：
+
+- 构建时生成 `/index.json`（`layouts/index.json`）：220 篇文章的标题、链接、日期、分类、标签、正文前 240 字，约 145KB；
+- 右上角放大镜按钮，点开是搜索面板；快捷键 `/` 或 `Ctrl/Cmd + K` 唤出，`↑`/`↓` 选择，`Enter` 打开，`Esc` 关闭；
+- 匹配规则：按空格分词，要求**每个词都命中**（标题/标签/分类/正文），标题命中权重最高，最多显示 12 条，命中词高亮。
+
+想换索引字段：改 `layouts/index.json`；想改样式：`.search-*` 那一段 CSS。

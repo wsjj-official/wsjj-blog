@@ -699,3 +699,80 @@ html[data-theme="dark"] #waifu-tool svg { fill: var(--text-soft); }
   .footer-badges { padding: 0 14px 16px; gap: 8px; }
   .footer-badges img[width="168"] { width: 140px; height: auto; }
 }
+/* ---------------- 站内搜索 ---------------- */
+.search-toggle { flex: 0 0 auto; }
+.search-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-hover);
+  z-index: 70;
+}
+.search-inner { padding-top: 14px; padding-bottom: 14px; }
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-soft);
+}
+.search-box .search-icon { color: var(--muted); flex: 0 0 auto; }
+.search-box input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+}
+.search-kbd {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.search-results { margin-top: 8px; max-height: 52vh; overflow-y: auto; }
+.search-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--text);
+}
+.search-item:hover,
+.search-item.is-active { background: var(--brand-soft); color: var(--brand); }
+.search-item-title { font-size: 14.5px; line-height: 1.5; }
+.search-item-title mark {
+  background: rgba(43, 122, 120, .22);
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 3px;
+}
+.search-item-meta { flex: 0 0 auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.search-empty { margin: 10px 4px 2px; color: var(--muted); font-size: 13.5px; }
+.search-hint { margin: 10px 2px 0; font-size: 12px; color: var(--muted); }
+.search-hint kbd,
+.search-kbd { font-family: inherit; }
+.search-hint kbd {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .search-kbd { display: none; }
+  .search-item { flex-direction: column; gap: 2px; }
+  .search-results { max-height: 60vh; }
+}
