@@ -173,3 +173,44 @@ html.night .main-content.article .highlight .mi, html.night .main-content.articl
 .photo-item img { width: 100%; height: 140px; object-fit: cover; display: block; transition: transform .3s; }
 .photo-item:hover img { transform: scale(1.04); }
 .photo-name { position: absolute; left: 0; right: 0; bottom: 0; padding: .25rem .5rem; font-size: .75rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+/* ================= 主题原生小组件结构（card-title / card-content / menu-list） ================= */
+.column-side .card.widget { padding: 1rem 1.1rem; }
+.column-side .card-title { display: flex; align-items: center; gap: .45rem; font-weight: 600; margin: 0 0 .7rem; font-size: .95rem; }
+.column-side .card-title-label { font-size: 1.05rem; color: var(--theme); }
+.column-side .card-content { font-size: .88rem; }
+.column-side .menu-list { list-style: none; margin: 0; padding: 0; }
+.column-side .menu-list li { margin: .3rem 0; }
+.column-side .menu-list li a { display: flex; justify-content: space-between; gap: .5rem; }
+.column-side .menu-list li .count { opacity: .5; font-size: .8em; }
+.column-side .card-content .more { display: inline-block; margin-top: .6rem; font-size: .8rem; opacity: .65; }
+.profile .level { margin-bottom: .4rem; }
+.profile .image { width: 72px; height: 72px; margin: 0 auto .4rem; }
+.profile .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; }
+.profile .nickname { font-weight: 700; text-align: center; margin: 0; }
+.profile .motto { font-size: .78rem; opacity: .65; text-align: center; margin: .2rem 0 .6rem; }
+.profile .level-item .heading { font-size: .72rem; opacity: .6; margin: 0; }
+.profile .level-item .title { font-size: 1.1rem; margin: 0; }
+.profile-links { display: flex; justify-content: center; gap: .6rem; font-size: 1.1rem; }
+.profile .button { margin-top: .5rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tags .tag { display: inline-flex; gap: .25rem; padding: .15rem .5rem; border-radius: 999px; background: rgba(127,127,127,.12); font-size: .8rem; }
+.tags .tag span { opacity: .5; }
+.wechat-img { width: 100%; border-radius: 8px; display: block; }
+.toc-content ul { list-style: none; padding-left: .8rem; margin: 0; font-size: .82rem; }
+.toc-content > ul { padding-left: 0; }
+.toc-content li { margin: .25rem 0; }
+.toc-content a.active { color: var(--theme); font-weight: 600; }
+/* 搜索页 */
+.search-page-results { margin-top: .8rem; }
+.search-page-results .search-item { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .3rem; border-bottom: 1px dashed rgba(127,127,127,.2); }
+.search-count { font-size: .8rem; opacity: .6; margin: 0 0 .4rem; }
+.search-empty { opacity: .6; }
+/* 导航搜索下拉 */
+.navbar-search .result { display: none; }
+.navbar-search .result.has-result { display: block; }
+
+/* 搜索页输入框 */
+#search-page-input { width: 100%; padding: .6rem .9rem; border-radius: 8px; border: 1px solid rgba(127,127,127,.3); background: var(--card, transparent); color: inherit; font-size: .95rem; }
+#search-page-input:focus { outline: 2px solid var(--theme); outline-offset: 1px; }
+/* 搜索页打开时隐藏默认 outline */
+.search-page .card-content { padding-top: .2rem; }

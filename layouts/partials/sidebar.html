@@ -1,128 +1,119 @@
-﻿{{- $d := site.Data.dream2plus -}}
+{{- $d := site.Data.dream2plus -}}
 {{- $sb := $d.sidebar -}}
 {{- $pos := .pos -}}
 {{- $page := .page -}}
 {{- $items := where $sb.sidebar_show "position" $pos -}}
+{{- $all := len $sb.sidebar_show -}}
 <aside class="column column-side column-{{ $pos }} {{ if eq $pos "left" }}{{ $d.basic_style.left_sidebar_sticky | default "top" }}-sticky{{ else }}{{ $d.basic_style.right_sidebar_sticky | default "bottom" }}-sticky{{ end }} fixed">
-  {{- range $items }}
-  {{- $type := .type -}}
-  {{- if ne (printf "%v" .hide) "is-hidden" }}
-  {{- if eq $type "profile" }}
-  <div class="card widget profile">
-    <div class="profile-header">
-      <img class="avatar" src="{{ site.Params.avatar | relURL }}" alt="{{ site.Params.author }}" width="72" height="72">
-      <div class="info">
-        <p class="name">{{ site.Params.author }}</p>
-        <p class="motto">{{ $sb.color_character }}</p>
+  {{- range $i, $w := $items }}
+  {{- $type := $w.type }}
+  {{- $hideClass := "is-not-hidden" }}
+  {{- if eq (printf "%v" $w.hide) "is-hidden" }}{{ $hideClass = "is-hidden" }}{{ end }}
+  <div data-index="{{ add $i 1 }}" data-position="{{ $pos }}" class="card widget {{ $type }} {{ $hideClass }}">
+    {{- if eq $type "toc" }}
+    <div class="card-title"><i class="card-title-label ri-book-2-line"></i><span>目录</span></div>
+    <div class="card-content toc-content">{{ if and $page.IsPage (gt (len $page.TableOfContents) 60) }}{{ $page.TableOfContents }}{{ end }}</div>
+
+    {{- else if eq $type "profile" }}
+    <div class="card-content">
+      <nav class="level">
+        <div class="level-item" style="flex-direction: column;">
+          <figure class="image"><img class="avatar" height="100%" width="100%" src="{{ site.Params.avatar | relURL }}" alt="{{ site.Params.author }}"></figure>
+          <p class="nickname">{{ site.Params.author }}</p>
+          <p class="motto spark-input">{{ $sb.color_character }}</p>
+        </div>
+      </nav>
+      <nav class="level">
+        {{- range $sb.custom_stats }}
+        <div class="level-item has-text-centered">
+          {{- if eq . "post" }}<div><p class="heading">文章</p><p class="title">{{ len (where site.RegularPages "Section" "archives") }}</p></div>
+          {{- else if eq . "category" }}<div><p class="heading">分类</p><p class="title">{{ len site.Taxonomies.categories }}</p></div>
+          {{- else if eq . "tag" }}<div><p class="heading">标签</p><p class="title">{{ len site.Taxonomies.tags }}</p></div>{{ end }}
+        </div>
+        {{- end }}
+      </nav>
+      <div class="level is-mobile profile-links">
+        {{- range $sb.custom_options }}
+        <a class="level-item" href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener nofollow"><i class="{{ .icon }}"></i></a>
+        {{- end }}
+        <a class="level-item" href="{{ "/index.xml" | relURL }}" title="RSS" aria-label="RSS"><i class="ri-rss-line"></i></a>
       </div>
+      {{- with $sb.profile_theme_button }}
+      {{- $p := split . "|" }}
+      <a class="button is-fullwidth is-link is-rounded" href="{{ index $p 1 }}" target="_blank" rel="noopener">{{ index $p 0 }}</a>
+      {{- end }}
     </div>
-    <ul class="profile-stats">
-      <li><strong>{{ len (where site.RegularPages "Type" "in" site.MainSections) }}</strong><span>文章</span></li>
-      <li><strong>{{ len site.Taxonomies.categories }}</strong><span>分类</span></li>
-      <li><strong>{{ len site.Taxonomies.tags }}</strong><span>标签</span></li>
-    </ul>
-    {{- with $sb.profile_theme_button }}
-    {{- $parts := split . "|" }}
-    <a class="button is-fullwidth is-link is-rounded" href="{{ index $parts 1 }}" target="_blank" rel="noopener">{{ index $parts 0 }}</a>
+
+    {{- else if eq $type "categories" }}
+    <div class="card-title"><i class="card-title-label ri-apps-line"></i><span>分类</span></div>
+    <div class="card-content">
+      <ul class="menu-list">
+        {{- range first 10 site.Taxonomies.categories.ByCount }}
+        <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.LinkTitle }}</span><span class="count">{{ .Count }}</span></a></li>
+        {{- end }}
+      </ul>
+      {{- if $sb.categories_more }}<a class="more" href="{{ "/categories/" | relURL }}">查看全部</a>{{ end }}
+    </div>
+
+    {{- else if eq $type "random_posts" }}
+    <div class="card-title"><i class="card-title-label ri-shuffle-line"></i><span>随便看看</span></div>
+    <div class="card-content">
+      <ul class="menu-list">
+        {{- range first (int ($sb.random_posts_num | default 5)) (shuffle (where site.RegularPages "Section" "archives")) }}
+        <li><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+
+    {{- else if eq $type "tags" }}
+    <div class="card-title"><i class="card-title-label ri-price-tag-3-line"></i><span>标签</span></div>
+    <div class="card-content">
+      <div class="tags">
+        {{- range first (int ($sb.tags_num | default 18)) site.Taxonomies.tags.ByCount }}
+        <a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span>{{ .Count }}</span></a>
+        {{- end }}
+      </div>
+      {{- if $sb.tags_more }}<a class="more" href="{{ "/tags/" | relURL }}">查看全部</a>{{ end }}
+    </div>
+
+    {{- else if eq $type "notice" }}
+    <div class="card-title"><i class="card-title-label ri-volume-up-line"></i><span>公告</span></div>
+    <div class="card-content">{{ $w.content }}</div>
+
+    {{- else if eq $type "music" }}
+    <div class="card-title"><i class="card-title-label ri-music-2-line"></i><span>音乐</span></div>
+    <div style="min-height: 90px;margin-top: -0.5rem;">
+      <meting-js list-folded="true" server="netease" type="playlist" id="{{ $sb.netease_playlist_id }}"></meting-js>
+    </div>
+
+    {{- else if eq $type "wechat" }}
+    <div class="card-title"><i class="card-title-label {{ $w.icon | default "ri-links-line" }}"></i><span>{{ $w.title | default "微信" }}</span></div>
+    <div class="card-content">
+      {{- with $sb.wechat }}{{ with .wechat_img_back }}<img class="wechat-img" src="{{ . }}" alt="微信" loading="lazy">{{ end }}{{ end }}
+    </div>
+
+    {{- else if eq $type "countdown" }}
+    <div class="card-title"><i class="card-title-label ri-calendar-check-line"></i><span>{{ $sb.countdown_name | default "纪念日" }}</span></div>
+    <div class="card-content">
+      <div class="timelife" data-love-time="{{ $sb.countdown_date }}"></div>
+    </div>
+
+    {{- else if eq $type "recent_posts" }}
+    <div class="card-title"><i class="card-title-label ri-article-line"></i><span>最新文章</span></div>
+    <div class="card-content">
+      <ul class="menu-list">
+        {{- range first (int ($sb.recent_posts_num | default 5)) (where site.RegularPages "Section" "archives") }}
+        <li><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+
+    {{- else if eq $type "recent_comments" }}
+    <div class="card-title"><i class="card-title-label ri-chat-3-line"></i><span>最新评论</span></div>
+    <div class="card-content" id="recent-comments" data-env="{{ site.Params.twikoo.envId }}">
+      <ul class="menu-list"><li>加载中…</li></ul>
+    </div>
     {{- end }}
-    <div class="profile-links">
-      {{- range $sb.custom_options }}
-      <a href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener nofollow"><i class="{{ .icon }}"></i></a>
-      {{- end }}
-    </div>
   </div>
-  {{- else if eq $type "notice" }}
-  <div class="card widget notice">
-    <div class="widget-title"><i class="ri-notification-3-line"></i>公告</div>
-    <div class="notice-content">{{ .content }}</div>
-  </div>
-  {{- else if eq $type "toc" }}
-  {{- if and $page.IsPage (ne $page.Section "archives") (gt (len $page.TableOfContents) 60) }}
-  <div class="card widget toc-widget">
-    <div class="widget-title"><i class="ri-list-check-2"></i>目录</div>
-    <div class="toc-content">{{ $page.TableOfContents }}</div>
-  </div>
-  {{- end }}
-  {{- else if eq $type "countdown" }}
-  <div class="card widget countdown" data-countdown-date="{{ $sb.countdown_date }}" data-countdown-cycle="{{ $sb.countdown_cycle }}">
-    <div class="widget-title"><i class="ri-calendar-check-line"></i>{{ $sb.countdown_name | default "纪念日" }}</div>
-    <div class="countdown-body"><span class="days">--</span> 天</div>
-  </div>
-  {{- else if eq $type "recent_posts" }}
-  <div class="card widget recent-posts">
-    <div class="widget-title"><i class="ri-article-line"></i>最新文章</div>
-    <ul>
-      {{- range first (int ($sb.recent_posts_num | default 5)) (where site.RegularPages "Section" "archives") }}
-      <li><a href="{{ .RelPermalink }}" title="{{ .Title }}"><i class="ri-bookmark-3-line"></i>{{ .Title }}</a></li>
-      {{- end }}
-    </ul>
-  </div>
-  {{- else if eq $type "random_posts" }}
-  <div class="card widget random-posts">
-    <div class="widget-title"><i class="ri-shuffle-line"></i>随便看看</div>
-    <ul data-random-list>
-      {{- range first (int ($sb.random_posts_num | default 5)) (shuffle (where site.RegularPages "Section" "archives")) }}
-      <li><a href="{{ .RelPermalink }}" title="{{ .Title }}"><i class="ri-compass-3-line"></i>{{ .Title }}</a></li>
-      {{- end }}
-    </ul>
-  </div>
-  {{- else if eq $type "categories" }}
-  <div class="card widget categories">
-    <div class="widget-title"><i class="ri-apps-line"></i>分类</div>
-    <ul>
-      {{- range first 10 site.Taxonomies.categories.ByCount }}
-      <li><a href="{{ .Page.RelPermalink }}"><i class="ri-folder-3-line"></i>{{ .Page.Title }}<span class="count">{{ .Count }}</span></a></li>
-      {{- end }}
-    </ul>
-    {{- if $sb.categories_more }}<a class="widget-more" href="{{ "/categories/" | relURL }}">查看全部分类 →</a>{{ end }}
-  </div>
-  {{- else if eq $type "tags" }}
-  <div class="card widget tags">
-    <div class="widget-title"><i class="ri-price-tag-3-line"></i>标签</div>
-    <div class="widget-tags">
-      {{- range first (int ($sb.tags_num | default 18)) site.Taxonomies.tags.ByCount }}
-      <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<span>{{ .Count }}</span></a>
-      {{- end }}
-    </div>
-    {{- if $sb.tags_more }}<a class="widget-more" href="{{ "/tags/" | relURL }}">查看全部标签 →</a>{{ end }}
-  </div>
-  {{- else if eq $type "tagcloud" }}
-  <div class="card widget tagcloud">
-    <div class="widget-title"><i class="ri-cloud-line"></i>标签云</div>
-    <div class="tagcloud-canvas" data-tagcloud>
-      {{- range first (int ($sb.tagcloud_num | default 32)) site.Taxonomies.tags.ByCount }}
-      <a href="{{ .Page.RelPermalink }}" data-count="{{ .Count }}">{{ .Page.Title }}</a>
-      {{- end }}
-    </div>
-  </div>
-  {{- else if eq $type "music" }}
-  <div class="card widget music">
-    <div id="dream-aplayer" data-playlist="{{ $sb.netease_playlist_id }}" data-mode="{{ $sb.music_mode | default "playlist" }}"></div>
-  </div>
-  {{- else if eq $type "wechat" }}
-  <div class="card widget wechat">
-    <div class="widget-title"><i class="{{ .icon | default "ri-links-line" }}"></i>{{ .title | default "微信" }}</div>
-    {{- with $sb.wechat }}
-    {{- if .wechat_reward_qr }}<img src="{{ index $sb.wechat "wechat_reward_qr" }}" alt="微信">{{ end }}
-    {{- end }}
-    <div class="wechat-body">扫码关注 / 打开小程序</div>
-  </div>
-  {{- else if eq $type "recent_comments" }}
-  <div class="card widget recent-comments" id="recent-comments" data-env="{{ site.Params.twikoo.envId }}">
-    <div class="widget-title"><i class="ri-chat-3-line"></i>最新评论</div>
-    <ul class="recent-comments-list"><li class="empty">加载中…</li></ul>
-  </div>
-  {{- else if eq $type "timelife" }}
-  <div class="card widget timelife" data-since="{{ $d.basic_info.website_time }}">
-    <div class="widget-title"><i class="ri-time-line"></i>建站时间</div>
-    <div class="timelife-body"><span data-since-days>--</span> 天</div>
-  </div>
-  {{- else if eq $type "custom" }}
-  <div class="card widget custom">
-    <div class="widget-title"><i class="ri-links-line"></i>{{ .title | default "自定义" }}</div>
-    <div class="custom-body">{{ .content }}</div>
-  </div>
-  {{- end }}
-  {{- end }}
   {{- end }}
 </aside>

@@ -1,39 +1,28 @@
-﻿{{- $d := site.Data.dream2plus -}}
+{{- $d := site.Data.dream2plus -}}
 {{- $info := $d.basic_info -}}
 {{- $style := $d.basic_style -}}
-{{- $menu := slice
-  (dict "name" "首页" "url" "/" "icon" "ri-home-4-line")
-  (dict "name" "文章归档" "url" "/archives/" "icon" "ri-book-read-line")
-  (dict "name" "分类" "url" "/categories/" "icon" "ri-apps-line")
-  (dict "name" "标签" "url" "/tags/" "icon" "ri-price-tag-3-line")
-  (dict "name" "日志" "url" "/moments/" "icon" "ri-chat-quote-line")
-  (dict "name" "留言板" "url" "/message-board/" "icon" "ri-message-3-line")
-  (dict "name" "图库" "url" "/photos/" "icon" "ri-image-line")
-  (dict "name" "友链" "url" "/links/" "icon" "ri-links-line")
-  (dict "name" "关于" "url" "/about/" "icon" "ri-user-smile-line")
--}}
+{{- $nav := hugo.Data.navicons -}}
 <header class="navbar{{ if $info.header_fixed }} fixed{{ end }}">
   <div class="navbar-above">
     <div class="container">
-      <i class="ri-list-unordered navbar-slideicon" aria-label="菜单" title="菜单"></i>
+      <i class="ri-list-unordered navbar-slideicon"></i>
       <a class="navbar-item logo-title" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}" title="{{ site.Title }}">
         <img class="logo-img" src="{{ site.Params.logo }}" alt="{{ site.Title }}" height="28" width="auto">
         <img class="logo-img-dark" src="{{ $info.night_logo | default site.Params.logo }}" alt="{{ site.Title }}" height="28" width="auto">
       </a>
       <nav class="navbar-nav active-animate">
-        {{- range $menu }}
-        <a class="item" href="{{ .url | relURL }}" aria-label="{{ .name }}" title="{{ .name }}">
-          <i class="{{ .icon }}"></i>
-          {{ .name }}
-        </a>
+        {{- range $nav }}
+        <a class="item" href="{{ .href | relURL }}" aria-label="{{ .label }}" title="{{ .label }}">{{ .svg | safeHTML }}{{ .text }}</a>
         {{- end }}
       </nav>
       <div class="navbar-search">
-        <form onsubmit="return false;">
-          <input class="input" type="text" placeholder="搜索文章…" aria-label="搜索" data-search-input autocomplete="off">
+        <form data-pjax class="navbar-search" method="get" action="{{ "/search/" | relURL }}">
+          <input id="box-search-content-input" autocomplete="off" placeholder="搜索内容..." name="keyword" value="" class="input" type="text">
+          <button type="submit" class="submit" aria-label="搜索" title="搜索"><i class="ri-search-line"></i></button>
+          <span class="icon"></span>
+          <nav class="result"></nav>
         </form>
       </div>
-      <a class="submit navbar-searchicon" data-search-toggle aria-label="搜索" title="搜索"><i class="ri-search-line"></i></a>
     </div>
   </div>
   <div class="navbar-slideout">
@@ -46,7 +35,7 @@
         </div>
       </div>
       <ul class="navbar-slideout-menu">
-        <li class="item"><div><i class="ri-edit-circle-line"></i><span>累计撰写 <strong>{{ len (where site.RegularPages "Type" "in" site.MainSections) }}</strong> 篇文章</span></div></li>
+        <li class="item"><div><i class="ri-edit-circle-line"></i><span>累计撰写 <strong>{{ len (where site.RegularPages "Section" "archives") }}</strong> 篇文章</span></div></li>
         <li class="item"><div><i class="ri-apps-line"></i><span>累计创建 <strong>{{ len site.Taxonomies.categories }}</strong> 个分类</span></div></li>
         <li class="item"><div><i class="ri-price-tag-2-line"></i><span>累计创建 <strong>{{ len site.Taxonomies.tags }}</strong> 个标签</span></div></li>
       </ul>
@@ -54,8 +43,8 @@
         <li>
           <div class="link panel">
             <span>导航</span>
-            {{- range $menu }}
-            <a class="item" href="{{ .url | relURL }}"><i class="{{ .icon }}"></i>{{ .name }}</a>
+            {{- range $nav }}
+            <a class="item" href="{{ .href | relURL }}"><i class="ri-arrow-right-s-line"></i>{{ .label }}</a>
             {{- end }}
           </div>
         </li>
@@ -64,10 +53,3 @@
   </div>
   <div class="navbar-mask"></div>
 </header>
-
-<div id="search-panel" class="search-panel" data-index="{{ "index.json" | relURL }}" hidden>
-  <div class="search-panel-inner">
-    <input id="search-input" class="search-input" type="search" placeholder="搜点什么…（/ 或 Ctrl+K）" autocomplete="off">
-    <div id="search-results" class="search-results"></div>
-  </div>
-</div>

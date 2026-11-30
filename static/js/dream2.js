@@ -129,7 +129,7 @@
       pageSize: 5,
       includeReply: false
     }).then(function (list) {
-      var ul = rc.querySelector('.recent-comments-list');
+      var ul = rc.querySelector('.menu-list') || rc.querySelector('.recent-comments-list');
       if (!ul) return;
       if (!list || !list.length) { ul.innerHTML = '<li class="empty">还没有评论</li>'; return; }
       ul.innerHTML = list.map(function (c) {
