@@ -29,38 +29,61 @@ RSS：    https://www.wsjj.top/rss.xml
 
 > 注意：`hugo.toml` 里开启了 `buildFuture`，否则日期晚于构建机时间的文章不会生成。
 
-## 二、部署到 GitHub Pages（仓库 wsjj-official/wsjj-blog）
+## 二、部署：GitHub 存源码 + 腾讯云 EdgeOne Pages 发布
 
-1. **推送代码**
+GitHub 只当代码仓库用（**不需要开 GitHub Pages**，仓库里也没有 Pages 工作流了）；
+真正对外提供访问的是 **腾讯云 EdgeOne Makers / Pages**，国内节点加速，每次 push 自动构建 + 刷新缓存。
 
-   ```powershell
-   cd project\wsjj-blog
-   git branch -M main          # 工作流同时监听 main / master
-   git add -A
-   git commit -m "Hugo 版博客：从 Halo 迁移 221 篇文章，URL 与原站一致"
-   git remote add origin https://github.com/wsjj-official/wsjj-blog.git
-   git push -u origin main
-   ```
+### 本地推送（已完成首次）
 
-2. **仓库设置 → Pages**：`Source` 选 **GitHub Actions**（不要选 Deploy from a branch）。
-   工作流 `.github/workflows/deploy.yml` 会在每次 push 后自动构建并发布。
+```powershell
+cd E:\hugo\project\wsjj-blog
+git add -A
+git commit -m "更新内容"
+git push
+```
 
-3. **绑定自定义域名**（必须做，否则链接会变成 `wsjj-official.github.io/wsjj-blog/`，收录就白做了）：
-   - 仓库里已有 `static/CNAME`，内容是 `www.wsjj.top`，构建后会出现在站点根目录；
-   - DNS 添加记录：`www` → `CNAME` → `wsjj-official.github.io`；
-   - `Settings → Pages → Custom domain` 填 `www.wsjj.top`，勾选 `Enforce HTTPS`。
-   - 若要同时保留裸域 `wsjj.top`，加一条 `A` 记录指向 GitHub Pages 的四个 IP，或在 Pages 设置里让它自动 301 到 www。
+> 国内直连 GitHub 会 reset，本机已配好：
+> `git config --global http.https://github.com.proxy http://127.0.0.1:7897`（Clash 端口）
+> `git config --global http.sslBackend openssl`（schannel 走代理会 handshake 失败）
 
-4. **切流前先验证**：DNS 生效前可先用 `hugo server` 本地或 GitHub Actions 的 preview 检查页面，
-   确认文章、分类、标签都正常后再改 DNS，旧 Halo 服务器先别关，随时能切回。
+### EdgeOne Pages 配置
 
-5. **切流后**：在百度搜索资源平台 / Google Search Console 里重新提交 `https://www.wsjj.top/sitemap.xml`，
-   保留旧 sitemap 的「改版规则」（地址没变，一般无需额外操作）。
+仓库根目录的 `edgeone.json` 已经写好，EdgeOne 会自动识别这是 Hugo 项目并采用：
+
+```json
+{
+  "buildCommand": "hugo --gc --minify --cleanDestinationDir",
+  "outputDirectory": "public",
+  "hugoVersion": "0.170.1"
+}
+```
+
+控制台操作：
+
+1. **EdgeOne 控制台 → Makers/Pages → 新建项目 → 导入 Git 仓库**，选 `wsjj-official/wsjj-blog`，分支 `main`；
+2. 构建配置保持默认即可（它已能识别 `hugo.toml`，并用预装的 Hugo Extended 构建；
+   `edgeone.json` 里 `hugoVersion` 会把版本钉到 0.170.1，和本地一致）；
+3. **加速区域**选「中国大陆」（域名 `wsjj.top` 已有备案：蒙ICP备2022001904号-2）；
+4. 首次部署完会给一个 `xxx.edgeone.app` 的预览域名，先在预览域名上验收；
+5. **自定义域名**里绑定 `www.wsjj.top`，按提示把 DNS 的 `www` 改成 EdgeOne 给的 CNAME 记录；
+   证书由 EdgeOne 自动签发，开启强制 HTTPS；裸域 `wsjj.top` 可以再做 301 到 www。
+
+> 为什么不用 GitHub Pages：国内访问 `*.github.io` 不稳定，且 Pages 不能绑国内加速；
+> EdgeOne Pages 每次构建完会自动刷新边缘缓存，文章更新即时生效。
+
+### 上线后
+
+- 在百度搜索资源平台 / Google Search Console 重新提交 `https://www.wsjj.top/sitemap.xml`
+  （地址没变，一般不需要改收录规则）；
+- 旧 Halo 服务器先别关，确认新站正常后再停；
+- 需要回滚时直接 `git revert` / `git reset` 后 push，EdgeOne 会重新构建上一版。
 
 ## 三、目录说明
 
 ```
 hugo.toml                 站点配置（baseURL、菜单、每页 10 篇、RSS 输出到 /rss.xml）
+edgeone.json              EdgeOne Pages 构建配置（构建命令 / 输出目录 / Hugo 版本）
 content/archives/         220 篇在架文章 + 1 篇草稿，文件名 = URL 里的 slug
 content/categories/       161 个分类的标题（目录名 = 分类 slug）
 content/tags/             271 个标签的标题（目录名 = 标签 slug）
