@@ -225,19 +225,7 @@
     });
   })();
 
-  /* ---------- 主题切换 ---------- */
-  var html = document.documentElement;
-  var toggle = document.getElementById('toggle-mode');
-  function applyTheme(t) {
-    html.classList.toggle('night', t === 'night');
-    html.classList.toggle('light', t !== 'night');
-    try { localStorage.setItem('dream2-theme', t); } catch (e) {}
-  }
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      applyTheme(html.classList.contains('night') ? 'light' : 'night');
-    });
-  }
+  /* 主题切换交给主题自带的 common.js（避免重复绑定导致点击无效） */
 
   /* ---------- 抽屉菜单 ---------- */
   var slideIcon = document.querySelector('.navbar-slideicon');

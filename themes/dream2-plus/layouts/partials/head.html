@@ -15,16 +15,30 @@
 {{ partial "favicon.html" . }}
 
 <script>
+  // 主题模式：优先用户手动选择（localStorage.night，与主题 JS 共用），否则按配置 default_theme
+  //   default_theme = 'dark'   → 永远黑夜
+  //   default_theme = 'light'  → 永远白天
+  //   default_theme = 'system' → 跟随系统 prefers-color-scheme
   (function () {
     try {
-      var t = localStorage.getItem('dream2-theme');
-      if (!t) {
-        var sys = '{{ $style.default_theme | default "system" }}';
-        if (sys === 'dark') t = 'night';
-        else if (sys === 'light') t = 'light';
-        else t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+      var sys = '{{ site.Data.dream2plus.basic_style.default_theme | default "system" }}';
+      var stored = localStorage.getItem('night');
+      var isNight;
+      if (stored === 'true' || stored === 'false') {
+        isNight = stored === 'true';
+      } else if (sys === 'dark') {
+        isNight = true;
+      } else if (sys === 'light') {
+        isNight = false;
+      } else {
+        isNight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       }
-      document.documentElement.classList.add(t === 'night' ? 'night' : 'light');
+      var html = document.documentElement;
+      html.classList.toggle('night', isNight);
+      html.classList.toggle('light', !isNight);
+      html.setAttribute('night', isNight ? 'true' : 'false');
+      html.classList.toggle('color-scheme-dark', isNight);
+      html.classList.toggle('color-scheme-light', !isNight);
     } catch (e) {}
   })();
 </script>
