@@ -1,0 +1,15 @@
+{{- /* 返回作者头像的最终 URL：
+     - avatar 是 assets/ 下的相对路径 -> 走 Hugo 图片处理，缩到 176px 再输出（2x retina 够用，体积从 666KB 降到几十 KB）
+     - avatar 是完整 URL 或 static 路径 -> 原样输出 */ -}}
+{{- $p := site.Params.avatar -}}
+{{- $src := $p -}}
+{{- if $p -}}
+  {{- with resources.Get $p -}}
+    {{- $img := . -}}
+    {{- if gt .Width 176 -}}
+      {{- $img = .Resize "176x" -}}
+    {{- end -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $src -}}

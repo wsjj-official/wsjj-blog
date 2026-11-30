@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <p class="copyright">
+        © {{ now.Year }} <a href="{{ "/" | relURL }}">{{ site.Title }}</a> · Powered by
+        <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> ·
+        托管于 <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+      </p>
+      <p class="beian">
+        {{- with site.Params.icp }}
+        <a href="{{ site.Params.icpUrl }}" target="_blank" rel="noopener nofollow">{{ . }}</a>
+        {{- end }}
+        {{- with site.Params.police }}
+        <a href="{{ site.Params.policeUrl }}" target="_blank" rel="noopener nofollow">{{ . }}</a>
+        {{- end }}
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ "/rss.xml" | relURL }}" title="RSS">RSS</a>
+      {{- with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+      {{- with site.Params.bilibili }}<a href="{{ . }}" target="_blank" rel="noopener">哔哩哔哩</a>{{ end }}
+      {{- with site.Params.email }}<a href="mailto:{{ . }}">邮箱</a>{{ end }}
+    </div>
+  </div>
+
+  <div class="container footer-badges">
+    <a href="https://blogscn.fun/" title="BLOGS·CN" target="_blank" rel="noopener">
+      <img src="https://photo.xiangming.site/img/blogscn.png" alt="本站已加入BLOGS·CN" style="width:auto;height:15px;">
+    </a>
+    <a href="https://rss.nooj.cn/b/2303" target="_blank" rel="noopener">
+      <img src="https://rss.nooj.cn/badge/2303.svg?bg=ffffff&fg=10a0a2" width="168" height="60" alt="网笙久久 已被博客雷达收录" style="border-radius:12px">
+    </a>
+  </div>
+</footer>

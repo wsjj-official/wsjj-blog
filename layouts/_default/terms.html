@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $kind := .Params.taxonomyKind | default (.Data.Plural) | default "categories" -}}
+{{- $terms := where hugo.Data.taxonomy_index "kind" $kind -}}
+{{- $isCat := eq $kind "categories" -}}
+<div class="container page-layout">
+  <section class="page-head card">
+    <h1 class="page-title">{{ .Title | default (cond $isCat "全部分类" "全部标签") }}</h1>
+    <p class="page-desc">共 {{ len $terms }} 个{{ if $isCat }}分类{{ else }}标签{{ end }}，按文章数量排序</p>
+  </section>
+
+  <div class="term-grid card">
+    {{- range $terms }}
+    <a class="term-item" href="{{ printf "/%s/%s/" $kind .slug | relURL }}">
+      <span class="term-name">{{ .name }}</span>
+      <span class="term-count">{{ .count }}</span>
+    </a>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

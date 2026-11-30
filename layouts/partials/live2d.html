@@ -1,0 +1,14 @@
+{{- $l := site.Params.live2d -}}
+{{- if and $l $l.enable -}}
+<div id="wsjj-live2d"
+     hidden
+     data-base="{{ "live2d/" | relURL }}"
+     data-cdn="{{ "live2d/models/" | relURL }}"
+     data-model-id="{{ $l.modelId | default 0 }}"
+     data-texture-id="{{ $l.modelTexturesId | default 52 }}"
+     data-tools="{{ delimit ($l.tools | default (slice "asteroids" "switch-model" "switch-texture" "photo" "info" "quit")) "," }}"
+     data-drag="{{ if $l.drag }}true{{ else }}false{{ end }}"
+     data-mobile="{{ if $l.mobile }}true{{ else }}false{{ end }}"
+     {{- with $l.cubism5Path }} data-cubism5="{{ . }}"{{ end }}></div>
+<script src="{{ "live2d/autoload.js" | relURL }}" defer></script>
+{{- end -}}

@@ -1,0 +1,5 @@
+{{- /* 用法：{{ partial "avatar.html" (dict "size" 88 "class" "hero-avatar") }} */ -}}
+{{- $size := .size | default 176 -}}
+{{- $class := .class | default "avatar" -}}
+{{- $alt := .alt | default site.Params.author -}}
+<img class="{{ $class }}" src="{{ partial "avatar-url.html" . }}" alt="{{ $alt }}" width="{{ $size }}" height="{{ $size }}" loading="lazy">

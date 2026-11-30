@@ -1,0 +1,165 @@
+﻿# ============================================================================
+#  网笙久久的博客 —— Hugo 站点配置
+#  目标：与旧站 https://www.wsjj.top 的 URL 结构完全一致（/archives/<slug>、
+#        /categories/<slug>、/tags/<slug>），保护搜索引擎已有收录。
+# ============================================================================
+
+baseURL = 'https://www.wsjj.top/'
+title = '网笙久久的博客'
+locale = 'zh-cn'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 120
+
+# 旧站文章日期是 Halo 的发布时间，构建机时钟可能落后于文章日期，因此允许构建“未来”文章
+buildFuture = true
+
+# 分类 / 标签：文章 front matter 里直接写原站 slug，Hugo 生成的 term 页面 URL
+# 就是 /categories/<slug>、/tags/<slug>，与旧站完全一致，无需重定向。
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+# 首页与归档页每页 10 篇（旧站 Halo 的每页条数），分页路径同为 /page/2/
+[pagination]
+  pagerSize = 10
+  path = 'page'
+
+# RSS 输出保持旧站的 /rss.xml
+[outputFormats.RSS]
+  baseName = 'rss'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # 旧站文章里有 <mew-video>、内嵌 iframe 等原生 HTML，必须放行
+      unsafe = true
+    [markup.goldmark.extensions]
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = false
+  [markup.highlight]
+    # 代码高亮走 CSS 类，主题文件在 static/css/syntax.css
+    noClasses = false
+    codeFences = true
+    lineNos = false
+    style = 'monokai'
+  [markup.tableOfContents]
+    endLevel = 3
+    ordered = false
+    startLevel = 2
+
+[params]
+  description = '网笙久久的个人博客，记录 Linux、运维、容器与云原生、虚拟化、数据库、AI 折腾笔记。'
+  subtitle = 'WangShengJJのBlog'
+  author = '网笙久久'
+  bio = '一件事情是幸福还是不幸，关键是你怎么去看。'
+  # 作者头像：放在 assets/images/ 下，构建时自动缩到 176px（原图 1200x1200，666KB 太大）
+  avatar = 'images/touxiang.png'
+  logo = 'https://cos.wsjj.top/halo/logo3.png'
+  email = '2644373507@qq.com'
+  github = 'https://github.com/wsjj-official'
+  bilibili = 'https://space.bilibili.com/219606508'
+  icp = '蒙ICP备2022001904号-2'
+  icpUrl = 'https://beian.miit.gov.cn/#/Integrated/index'
+  police = '蒙公网安备 15078102000284号'
+  policeUrl = 'https://beian.mps.gov.cn/#/query/webSearch?code=15078102000284'
+
+  # 评论系统（旧站用的是 Twikoo）。填好 envId 后把 enable 改成 true 即可。
+  [params.twikoo]
+    enable = false
+    envId = ''
+    region = ''
+    jsUrl = 'https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js'
+
+  # 随机音乐播放器：沿用旧站 Dream2 Plus 的「音乐模块」配置
+  #   music_mode = playlist / netease_playlist_id = 8043180114
+  # 播放列表顺序为 random，右上角那个悬浮播放条就是它。
+  [params.music]
+    enable = true
+    server = 'netease'
+    type = 'playlist'
+    id = '8043180114'
+    order = 'random'
+    volume = 0.6
+    # 歌词显示：false = 不解析也不显示（默认）；想显示就改成 true
+    lyric = false
+    # 默认最小化（只留一条播放条），点右侧 ≡ 展开歌单，再点收回
+    listFolded = true
+    # mini = 原作者 APlayer 的窄条模式：只显示专辑封面 + 播放按钮；鼠标移入才展开
+    mini = true
+    # 可选：用本站歌单快照，完全不请求 Meging 接口，例如 'music/playlist.json'
+    # playlist = 'music/playlist.json'
+    themeColor = '#2b7a78'
+    # Meting 接口，:server / :type / :id 会被替换。实测这个能正常出音频：
+    #   https://api.injahow.cn/meting/?server=:server&type=:type&id=:id
+    # 备选（脚本里也会自动回退尝试）：
+    #   https://api.qijieya.cn/meting/?server=:server&type=:type&id=:id
+    api = 'https://api.injahow.cn/meting/?server=:server&type=:type&id=:id'
+
+  # Live2D 看板娘：沿用旧站 PluginLive2d 的观感，但模型改成**本站自托管**
+  #   模型文件在 static/live2d/models/（结构同 fghrsh/live2d_api）
+  #   旧站：modelId=1 / modelTexturesId=53（api 1 基）-> 本站 modelId=0 / 索引 52（0 基）
+  [params.live2d]
+    enable = true
+    cdnPath = 'live2d/models/'
+    modelId = 0
+    modelTexturesId = 52
+    # 右侧小工具：小游戏 / 换模型 / 换衣服 / 截图 / 关于 / 关掉
+    tools = ['asteroids', 'switch-model', 'switch-texture', 'photo', 'info', 'quit']
+    drag = true
+    # 手机上不加载（旧站 autoload 也是 screen.width >= 768 才加载）
+    mobile = false
+    # 想加 Cubism 3/4/5 模型时再填这一项（默认注释掉，只跑 Cubism 2）
+    # cubism5Path = 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js'
+
+[[menu.main]]
+  name = '首页'
+  url = '/'
+  weight = 1
+
+[[menu.main]]
+  name = '文章归档'
+  url = '/archives/'
+  weight = 2
+
+[[menu.main]]
+  name = '分类'
+  url = '/categories/'
+  weight = 3
+
+[[menu.main]]
+  name = '标签'
+  url = '/tags/'
+  weight = 4
+
+[[menu.main]]
+  name = '日志'
+  url = '/moments/'
+  weight = 5
+
+[[menu.main]]
+  name = '留言板'
+  url = '/message-board/'
+  weight = 6
+
+[[menu.main]]
+  name = '图库'
+  url = '/photos/'
+  weight = 7
+
+[[menu.main]]
+  name = '友链'
+  url = '/links/'
+  weight = 8
+
+[[menu.main]]
+  name = '关于'
+  url = '/about/'
+  weight = 9

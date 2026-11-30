@@ -1,0 +1,18 @@
+{{- $m := site.Params.music -}}
+{{- if and $m $m.enable $m.id -}}
+<link rel="stylesheet" href="{{ "lib/aplayer/APlayer.min.css" | relURL }}">
+<script src="{{ "lib/aplayer/APlayer.min.js" | relURL }}" defer></script>
+<script src="{{ "js/music.js" | relURL }}" defer></script>
+<div id="wsjj-music"
+     class="wsjj-music{{ if $m.mini }} is-mini{{ end }}"
+     aria-label="随机音乐播放器"
+     data-server="{{ $m.server | default "netease" }}"
+     data-type="{{ $m.type | default "playlist" }}"
+     data-id="{{ string $m.id }}"
+     data-api="{{ $m.api | default "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id" }}"
+     {{- with $m.playlist }} data-local="{{ . | relURL }}"{{ end }}
+     data-theme="{{ $m.themeColor | default "#2b7a78" }}"
+     data-volume="{{ $m.volume | default 0.6 }}"
+     data-list-folded="{{ if $m.listFolded }}true{{ else }}false{{ end }}"
+     data-lyric="{{ if $m.lyric }}true{{ else }}false{{ end }}"></div>
+{{- end -}}

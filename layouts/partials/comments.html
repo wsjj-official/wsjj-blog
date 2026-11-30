@@ -1,0 +1,16 @@
+<div class="comments card" id="comments">
+  <h2 class="comments-title">评论</h2>
+  <div id="tcomment"></div>
+</div>
+<script src="{{ site.Params.twikoo.jsUrl }}" defer></script>
+<script>
+  window.addEventListener('load', function () {
+    if (typeof twikoo === 'undefined') return;
+    twikoo.init({
+      envId: {{ site.Params.twikoo.envId | jsonify }},
+      {{- with site.Params.twikoo.region }}region: {{ . | jsonify }},{{ end }}
+      el: '#tcomment',
+      path: window.location.pathname
+    });
+  });
+</script>

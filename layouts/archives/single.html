@@ -1,0 +1,61 @@
+{{ define "main" }}
+<article class="container article-layout">
+  <div class="article-main">
+    <header class="article-head card">
+      {{- with .Params.cover }}
+      <div class="article-cover"><img src="{{ . }}" alt="{{ $.Title }}" loading="eager"></div>
+      {{- end }}
+      <h1 class="article-title">{{ .Title }}</h1>
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span>{{ site.Params.author }}</span>
+        <span>{{ .WordCount }} 字</span>
+        <span>约 {{ .ReadingTime }} 分钟</span>
+      </div>
+      {{- if or .Params.categories .Params.tags }}
+      <div class="article-terms">
+        {{ partial "terms-chips.html" . }}
+      </div>
+      {{- end }}
+    </header>
+
+    {{- if .TableOfContents }}
+    <details class="toc card">
+      <summary>本文目录</summary>
+      <nav class="toc-body">{{ .TableOfContents }}</nav>
+    </details>
+    {{- end }}
+
+    <div class="post-content card">
+      {{ .Content }}
+    </div>
+
+    <nav class="post-nav">
+      {{- with .PrevInSection }}
+      <a class="post-nav-item prev" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">上一篇</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+      {{- with .NextInSection }}
+      <a class="post-nav-item next" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">下一篇</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+
+    <div class="article-foot card">
+      <p class="article-url">本文链接：<a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
+      <p class="article-license">许可协议：<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener nofollow">CC BY 4.0</a></p>
+      <a class="back-archives" href="{{ "/archives/" | relURL }}">← 返回文章归档</a>
+    </div>
+
+    {{ partial "comments-list.html" . }}
+
+    {{- if and site.Params.twikoo.enable site.Params.twikoo.envId }}
+    {{ partial "comments.html" . }}
+    {{- end }}
+  </div>
+</article>
+{{ end }}

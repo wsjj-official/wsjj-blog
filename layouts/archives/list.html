@@ -1,0 +1,31 @@
+﻿{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "archives").ByDate.Reverse -}}
+{{- $pag := .Paginate $posts -}}
+<div class="container layout">
+  <div class="main-col">
+    <section class="page-head card">
+      <h1 class="page-title">{{ .Title | default "文章归档" }}</h1>
+      <p class="page-desc">共 {{ len $posts }} 篇文章 · 按发布时间排列</p>
+    </section>
+
+    {{- range $pag.Pages.GroupByDate "2006" }}
+    <section class="year-group">
+      <h2 class="year-title">{{ .Key }}<span>{{ len .Pages }}</span></h2>
+      <ul class="archive-list">
+        {{- range .Pages }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+          <a class="archive-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{- with .Params.categories }}{{ range first 1 . }}<a class="chip chip-cat" href="{{ printf "/categories/%s/" . | relURL }}">{{ index (hugo.Data.category_names | default dict) . | default . }}</a>{{ end }}{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{ partial "pagination.html" $pag }}
+  </div>
+
+  {{ partial "sidebar.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,16 @@
+# Hugo 构建产物
+/public/
+/resources/
+.hugo_build.lock
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 依赖
+node_modules/
+
+# 调试导出（可能含真实密钥，别提交）
+tools/reference/halo_samples.json

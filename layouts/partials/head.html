@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{ if .IsHome }}{{ site.Title }} - {{ site.Params.subtitle }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+{{- $desc := .Description | default site.Params.description -}}
+{{- if .IsPage }}{{ $desc = .Description | default (.Summary | plainify | truncate 140) }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="#2b7a78">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} - {{ site.Params.subtitle }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- $catNames := hugo.Data.category_names | default dict }}
+{{- $tagNames := hugo.Data.tag_names | default dict }}
+{{- range .Params.categories }}
+<meta property="article:section" content="{{ index $catNames . | default . }}">
+{{- end }}
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ index $tagNames . | default . }}">
+{{- end }}
+{{- with .Params.cover }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+{{- else }}
+<meta name="twitter:card" content="summary">
+{{- end }}
+
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="icon" href="{{ site.Params.logo }}">
+<link rel="apple-touch-icon" href="{{ site.Params.logo }}">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('wsjj-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+
+{{- $css := resources.Get "css/style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $syntax := resources.Get "css/syntax.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $syntax.RelPermalink }}" integrity="{{ $syntax.Data.Integrity }}">
+
+{{- if .IsPage }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ .Title | jsonify }},
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+  "author": { "@type": "Person", "name": {{ (site.Params.author) | jsonify }} },
+  "publisher": { "@type": "Organization", "name": {{ site.Title | jsonify }} },
+  "mainEntityOfPage": "{{ .Permalink }}",
+  {{- with .Params.cover }}"image": {{ . | jsonify }},{{ end }}
+  "description": {{ $desc | jsonify }}
+}
+</script>
+{{- end }}

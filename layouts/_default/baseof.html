@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="page-{{ if .IsHome }}home{{ else }}{{ .Section | default "single" }}{{ end }}{{ if and site.Params.music site.Params.music.enable }} has-music{{ end }}">
+  {{ partial "header.html" . }}
+  {{ block "main" . }}{{ end }}
+  {{ partial "footer.html" . }}
+  {{ partial "music.html" . }}
+  {{ partial "live2d.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

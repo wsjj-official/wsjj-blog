@@ -1,0 +1,7 @@
+# 由 tools/import_halo_extras.py 生成：Halo 图库（photos 插件）
+
+- name: "touxiang"
+  group: "default"
+  url: "/upload/touxiang.png"
+  cover: "/upload/touxiang.png"
+  description: "头像"

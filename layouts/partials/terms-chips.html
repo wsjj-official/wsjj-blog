@@ -1,0 +1,17 @@
+{{- $p := . -}}
+{{- $catNames := hugo.Data.category_names | default dict -}}
+{{- $tagNames := hugo.Data.tag_names | default dict -}}
+{{- with $p.Params.categories }}
+<div class="terms-row">
+  {{- range . }}
+  <a class="chip chip-cat" href="{{ printf "/categories/%s/" . | relURL }}">{{ index $catNames . | default . }}</a>
+  {{- end }}
+</div>
+{{- end }}
+{{- with $p.Params.tags }}
+<div class="terms-row">
+  {{- range . }}
+  <a class="chip" href="{{ printf "/tags/%s/" . | relURL }}">#{{ index $tagNames . | default . }}</a>
+  {{- end }}
+</div>
+{{- end }}
