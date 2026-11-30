@@ -795,37 +795,27 @@ html[data-theme="dark"] #waifu-tool svg { fill: var(--text-soft); }
   .footer-stats { padding: 0 14px 12px; gap: 4px 12px; }
 }
 
-/* ================= 代码块（与页面主题反色） ================= */
-/* 浅色主题 -> 深色代码块 */
+/* ================= 代码块（Xcode 系列，与主题反色） ================= */
+/* 浅色主题 -> xcode-dark：黑底白字 */
 html[data-theme="light"] .post-content pre,
 html[data-theme="light"] .post-content .highlight,
 html[data-theme="light"] .post-content .chroma {
-  background: #272822 !important;
-  color: #f8f8f2 !important;
+  background: #1f1f24 !important;
+  color: #ffffff !important;
 }
-html[data-theme="light"] .post-content pre code {
-  background: transparent !important;
-  color: #f8f8f2 !important;
-}
+html[data-theme="light"] .post-content pre code { background: transparent !important; color: #ffffff !important; }
 html[data-theme="light"] .copy-code {
-  border-color: rgba(255, 255, 255, .25);
-  background: rgba(255, 255, 255, .08);
-  color: #cfd6e4;
+  border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #e6e6e6;
 }
 
-/* 深色主题 -> 浅色代码块 */
+/* 深色主题 -> xcode：白底黑字 */
 html[data-theme="dark"] .post-content pre,
 html[data-theme="dark"] .post-content .highlight,
 html[data-theme="dark"] .post-content .chroma {
   background: #ffffff !important;
   color: #000000 !important;
 }
-html[data-theme="dark"] .post-content pre code {
-  background: transparent !important;
-  color: #000000 !important;
-}
+html[data-theme="dark"] .post-content pre code { background: transparent !important; color: #000000 !important; }
 html[data-theme="dark"] .copy-code {
-  border-color: rgba(0, 0, 0, .18);
-  background: rgba(0, 0, 0, .06);
-  color: #24292f;
+  border-color: rgba(0,0,0,.18); background: rgba(0,0,0,.06); color: #24292f;
 }
