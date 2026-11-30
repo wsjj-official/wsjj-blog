@@ -280,3 +280,62 @@ html.night #twikoo textarea, html.night #twikoo input { background: #232734 !imp
 }
 /* Live2D 与页脚不重叠 */
 #waifu { z-index: 90; }
+
+/* ---------- 评论区布局修正（Twikoo 的 .tk-row 左侧缩进导致按钮被裁） ---------- */
+#twikoo .tk-row,
+#twikoo .tk-row.actions,
+#twikoo .tk-submit .tk-row {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  flex-wrap: wrap;
+  max-width: 100% !important;
+}
+#twikoo .tk-row.actions { justify-content: flex-end; gap: .45rem; }
+#twikoo .tk-submit { overflow: visible !important; padding: .2rem 0 .4rem; }
+#twikoo .tk-comment { margin-left: 0 !important; }
+#twikoo .tk-avatar { flex: 0 0 auto; }
+#twikoo .el-textarea__inner { max-width: 100% !important; box-sizing: border-box; }
+#twikoo .tk-send-btn, #twikoo .el-button--primary { flex: 0 0 auto; }
+
+/* ---------- 代码块复制按钮：卡片右上角 ---------- */
+.main-content.article .highlight { position: relative; }
+.main-content.article .highlight > .copy-code {
+  position: absolute; top: 8px; right: 8px; opacity: 0;
+  padding: 2px 9px; border-radius: 6px; font-size: 11.5px; cursor: pointer;
+  transition: opacity .18s ease;
+}
+.main-content.article .highlight:hover > .copy-code { opacity: 1; }
+
+
+/* 评论区零偏移：Twikoo 用 margin-left 给头像留位，窄栏时会把发送按钮挤出卡片 */
+#twikoo .tk-submit,
+#twikoo .tk-submit > *,
+#twikoo .tk-row-actions-start,
+#twikoo .tk-row.actions,
+#twikoo .tk-comments > .tk-submit { margin-left: 0 !important; padding-left: 0 !important; }
+#twikoo .tk-submit { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; width: 100%; }
+#twikoo .tk-submit > .tk-avatar { flex: 0 0 auto; margin-right: .6rem; }
+#twikoo .tk-submit > div:not(.tk-avatar) { flex: 1 1 auto; min-width: 0; }
+
+
+/* 评论输入框可见边框 + 去掉多余色块 */
+#twikoo .tk-input .el-textarea__inner,
+#twikoo .el-textarea__inner {
+  border: 1px solid rgba(127,127,127,.3) !important;
+  border-radius: 8px !important;
+  min-height: 92px;
+  padding: .6rem .8rem !important;
+}
+html.night #twikoo .el-textarea__inner { background: #232734 !important; }
+html:not(.night) #twikoo .el-textarea__inner { background: #ffffff !important; }
+#twikoo .tk-turnstile-container,
+#twikoo .tk-turnstile,
+#twikoo .tk-turnstile-container:empty { display: none !important; background: transparent !important; }
+#twikoo .tk-send-btn.el-button--primary,
+#twikoo .el-button--primary.tk-send {
+  background: var(--theme) !important;
+  border-color: var(--theme) !important;
+  color: #fff !important;
+  height: 32px; line-height: 1;
+}
+#twikoo .tk-row.actions { align-items: center; }

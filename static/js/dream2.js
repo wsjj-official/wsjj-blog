@@ -102,7 +102,8 @@
   /* ---------- 代码复制按钮 ---------- */
   (function () {
     document.querySelectorAll('.main-content.article pre').forEach(function (pre) {
-      if (pre.querySelector('.copy-code')) return;
+      var host = pre.closest('.highlight') || pre;
+      if (host.querySelector(':scope > .copy-code')) return;
       var btn = document.createElement('button');
       btn.className = 'copy-code';
       btn.type = 'button';
@@ -117,7 +118,7 @@
           });
         }
       });
-      pre.appendChild(btn);
+      host.appendChild(btn);
     });
   })();
 
