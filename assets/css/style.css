@@ -794,3 +794,31 @@ html[data-theme="dark"] #waifu-tool svg { fill: var(--text-soft); }
 @media (max-width: 640px) {
   .footer-stats { padding: 0 14px 12px; gap: 4px 12px; }
 }
+
+/* ================= 代码块跟随主题（浅色=浅底深字，深色=深底浅字） ================= */
+html[data-theme="light"] .post-content pre,
+html[data-theme="light"] .post-content .highlight,
+html[data-theme="light"] .post-content .chroma {
+  background: #f6f8fa !important;
+  color: #24292f !important;
+}
+html[data-theme="light"] .post-content pre code {
+  background: transparent !important;
+  color: #24292f !important;
+}
+html[data-theme="light"] .copy-code {
+  border-color: rgba(0, 0, 0, .18);
+  background: rgba(0, 0, 0, .06);
+  color: #24292f;
+}
+
+html[data-theme="dark"] .post-content pre,
+html[data-theme="dark"] .post-content .highlight,
+html[data-theme="dark"] .post-content .chroma {
+  background: #272822 !important;
+  color: #f8f8f2 !important;
+}
+html[data-theme="dark"] .post-content pre code {
+  background: transparent !important;
+  color: #f8f8f2 !important;
+}
