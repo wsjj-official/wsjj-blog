@@ -260,18 +260,7 @@ html.night #twikoo textarea, html.night #twikoo input { background: #232734 !imp
 .toc-content a.active { color: var(--theme); font-weight: 600; }
 .toc-content ul ul { padding-left: .9rem; }
 
-/* 过场动画（主题的 orbit-system 结构） */
-.pjax-animation-container { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,var(--pjax-animation-bg-alpha, .85)); }
-.pjax-animation-container.active { display: flex; }
-.pjax-animation-container .orbit-system { position: relative; width: 160px; height: 160px; }
-.pjax-animation-container .orbit { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; animation: orbit-spin 3s linear infinite; }
-.pjax-animation-container .orbit-2 { inset: 18px; animation-duration: 2.2s; }
-.pjax-animation-container .orbit-3 { inset: 36px; animation-duration: 1.4s; }
-.pjax-animation-container .planet { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--theme); top: 50%; left: 0; }
-.pjax-animation-container .planet-2 { top: 18px; left: 50%; background: #ffd166; }
-.pjax-animation-container .planet-3 { top: auto; bottom: 18px; left: 50%; background: #a5d6a7; }
-.pjax-animation-container .sun { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--theme); box-shadow: 0 0 24px var(--theme); }
-@keyframes orbit-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+ to { transform: rotate(360deg); } }
 /* 页脚：徽章作为最后一个 li，靠右浮动（与主题一致） */
 .footer-container > li.footer-badges { float: right; display: inline-flex; align-items: center; gap: .6rem; }
 .footer-container > li.footer-badges img { display: block; }
@@ -453,22 +442,7 @@ html { scroll-padding-top: 78px; }
 html body #waifu { bottom: 0 !important; left: 0 !important; }
 html body #waifu-canvas { bottom: 0 !important; }
 
-/* ================= 加载过场动画背景：白/黑跟随主题 ================= */
-html:not(.night) .pjax-animation-container {
-  background: #ffffff !important;
-}
-html:not(.night) .pjax-animation-container .orbit {
-  border-color: rgba(80, 191, 255, .45) !important;
-}
-html:not(.night) .pjax-animation-container .planet { background: var(--theme) !important; }
-html:not(.night) .pjax-animation-container .sun {
-  background: var(--theme) !important;
-  box-shadow: 0 0 24px rgba(80, 191, 255, .6) !important;
-}
-html.night .pjax-animation-container {
-  background: rgba(0, 0, 0, var(--pjax-animation-bg-alpha, .92)) !important;
-}
-html.night .pjax-animation-container .orbit { border-color: rgba(255,255,255,.28) !important; }
+
 
 
 /* Live2D 最上层 live2d-top-layer */
@@ -603,3 +577,11 @@ html.night .logo-title .logo-img-dark { display: inline-block; }
   transform: none !important;
   margin-left: 0 !important;
 }
+
+/* ================= 过场动画：用主题自带 pjax_animation.min.css 的资源，仅调整背景色 ================= */
+html:not(.night) .pjax-animation-container { background-color: #ffffff !important; }
+html.night .pjax-animation-container { background-color: #0f1319 !important; }
+
+
+/* 过场动画 active 时强制可见 active 强制可见 */
+.pjax-animation-container.active { opacity: 1 !important; visibility: visible !important; }

@@ -210,8 +210,17 @@
       if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
       if (a.hostname && a.hostname !== location.hostname) return;
       box.classList.add('active');
+      // 直接内联可见性，避免 CSS 变量/优先级问题导致“看不见动画”
+      box.style.transition = 'none';
+      box.style.opacity = '1';
+      box.style.visibility = 'visible';
     });
-    window.addEventListener('pageshow', function () { box.classList.remove('active'); });
+    window.addEventListener('pageshow', function () {
+      box.classList.remove('active');
+      box.style.opacity = '';
+      box.style.visibility = '';
+      box.style.transition = '';
+    });
   })();
 
   /* ---------- 纪念日天数 ---------- */

@@ -7,7 +7,7 @@
 {{- end }}
   html {
     --theme: {{ $style.theme_color | default "#50bfff" }};
-    --pjax-animation-bg-alpha: calc(100/100);
+    --pjax-animation-bg-alpha: 1;
     {{- if $style.cursor }}
     --cursor-default: url(/assets/cursor/breeze/Arrow.cur), auto;
     --cursor-pointer: url(/assets/cursor/breeze/Hand.cur), pointer;
