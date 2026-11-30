@@ -545,3 +545,61 @@ body.nav-open { overflow: hidden; }
   }
   .container .columns { width: 100% !important; }
 }
+
+
+/* logo 明暗互斥 logo 明暗互斥 */
+.logo-title .logo-img-dark { display: none; }
+html.night .logo-title .logo-img { display: none; }
+html.night .logo-title .logo-img-dark { display: inline-block; }
+.logo-title img { max-height: 28px; width: auto; }
+
+/* ===== Twikoo 最终收口：全局 border-box，宽度 auto，杜绝右侧溢出 ===== */
+#twikoo, #twikoo *, #twikoo *::before, #twikoo *::after { box-sizing: border-box !important; }
+#twikoo .tk-submit,
+#twikoo .tk-submit > div:not(.tk-avatar),
+#twikoo .tk-row,
+#twikoo .tk-row.actions,
+#twikoo .tk-input {
+  width: auto !important;
+  max-width: 100% !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+#twikoo .tk-row.actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem 0 0 !important;
+}
+#twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
+#twikoo .tk-row.actions > .tk-send { margin-left: 0 !important; }
+#twikoo .el-textarea__inner { width: 100% !important; max-width: 100% !important; }
+#twikoo .tk-submit > .tk-avatar { float: left; margin: 0 .55rem 0 0; }
+
+/* ===== 评论表单：去掉头像占位（Twikoo 的 46px 缩进是溢出的根源），表单占满卡片 ===== */
+#twikoo .tk-submit > .tk-avatar { display: none !important; }
+#twikoo .tk-submit,
+#twikoo .tk-submit > div:not(.tk-avatar),
+#twikoo .tk-row,
+#twikoo .tk-row.actions,
+#twikoo .tk-input,
+#twikoo .tk-meta-input {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#twikoo .tk-row.actions { justify-content: flex-end !important; gap: .45rem; }
+#twikoo .tk-row.actions > .tk-row-actions-start { margin-right: auto !important; }
+
+/* Twikoo 用 position:relative + left 偏移对齐文本域，导致整行右移 46px → 复位 */
+#twikoo .tk-row.actions,
+#twikoo .tk-row {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin-left: 0 !important;
+}

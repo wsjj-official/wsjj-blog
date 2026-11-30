@@ -13,7 +13,7 @@
         <div class="icon-spot">
           <span class="webCopyright">© {{ now.Format "2006" }} </span>
           <a class="record" href="{{ "/" | relURL }}" rel="noopener noreferrer nofollow" aria-label="{{ site.Title }}" title="{{ site.Title }}">{{ site.Title }}</a>
-          <span class="mobile_line">Powered by <span class="footer-copyright"><a class="powered" href="https://gohugo.io/" target="_blank" rel="noopener" aria-label="Hugo">Hugo</a> &amp; <a class="powered" href="https://github.com/hcjike/halo-theme-dream2.0-plus" target="_blank" rel="noopener" aria-label="Dream2.0 Plus">Dream2 Plus</a></span></span>
+          <span class="mobile_line">Powered by <span class="footer-copyright"><a class="powered" href="https://gohugo.io/" target="_blank" rel="noopener" aria-label="Hugo">Hugo</a> &amp; <a class="powered" href="{{ site.Params.theme_repo | default "https://github.com/hcjike/halo-theme-dream2.0-plus" }}" target="_blank" rel="noopener" aria-label="Dream2.0 Plus">Dream2 Plus</a></span></span>
         </div>
         <div class="icon-spot">
           {{- with $info.record_number }}

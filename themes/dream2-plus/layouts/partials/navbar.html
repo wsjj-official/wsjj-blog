@@ -7,8 +7,8 @@
     <div class="container">
       <i class="ri-list-unordered navbar-slideicon"></i>
       <a class="navbar-item logo-title" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}" title="{{ site.Title }}">
-        <img class="logo-img" src="{{ site.Params.logo }}" alt="{{ site.Title }}" height="28" width="auto">
-        <img class="logo-img-dark" src="{{ $info.night_logo | default site.Params.logo }}" alt="{{ site.Title }}" height="28" width="auto">
+        <img class="logo-img" src="{{ site.Params.logo }}" alt="{{ site.Title }}" height="28" style="height:28px;width:auto">
+        <img class="logo-img-dark" src="{{ $info.night_logo | default site.Params.logo }}" alt="{{ site.Title }}" height="28" style="height:28px;width:auto">
       </a>
       <nav class="navbar-nav active-animate">
         {{- range $nav }}

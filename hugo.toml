@@ -69,6 +69,8 @@ buildFuture = true
   bio = '一件事情是幸福还是不幸，关键是你怎么去看。'
   # 作者头像：放在 assets/images/ 下，构建时自动缩到 176px（原图 1200x1200，666KB 太大）
   # 页脚访问统计（busuanzi）
+  # 页脚 “Dream2 Plus” 链接指向的主题仓库
+  theme_repo = 'https://github.com/wsjj-official/hugo-theme-dream2.0-plus'
   stats = true
   # 页脚徽章（随站点而异，主题仓库里是占位示例）
   footer_badges = '''
