@@ -381,3 +381,25 @@ html:not(.night) #twikoo .el-textarea__inner { background: #ffffff !important; }
 /* 发送按钮右侧留白，避免贴边被卡片圆角裁掉 发送按钮右侧留白 */
 #twikoo .tk-row.actions { padding-right: .75rem !important; }
 #twikoo .tk-row.actions > .tk-send { margin-right: 0 !important; }
+
+
+/* 评论提交区改用块级布局，避免 flex 宽度叠加把发送按钮顶出卡片 comment-block-layout */
+#twikoo .tk-submit { display: block !important; width: 100%; box-sizing: border-box; }
+#twikoo .tk-submit > .tk-avatar { float: left; margin: 0 .6rem 0 0; }
+#twikoo .tk-row.actions {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  padding-right: .4rem !important;
+}
+#twikoo .tk-row.actions > .tk-preview { margin-left: auto !important; }
+#twikoo .tk-row.actions > .tk-send { margin-left: .5rem !important; }
+#twikoo .tk-input { clear: both; }
+
+
+/* 去掉额外左偏移，确保发送按钮不越界 no-margin-shift */
+#twikoo .tk-submit > div:not(.tk-avatar) { margin-left: 0 !important; }
+#twikoo .tk-input { overflow: visible !important; }
+#twikoo .tk-row.actions { box-sizing: border-box; }
