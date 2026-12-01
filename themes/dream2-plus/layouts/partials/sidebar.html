@@ -95,6 +95,12 @@
     <div class="card-title"><i class="card-title-label ri-volume-up-line"></i><span>公告</span></div>
     <div class="card-content">{{ $w.content }}</div>
 
+    {{- else if eq $type "music" }}
+    <div class="card-title"><i class="card-title-label ri-music-2-line"></i><span>音乐</span></div>
+    <div style="min-height: 90px;margin-top: -0.5rem;">
+      <meting-js list-folded="true" server="netease" type="playlist" id="{{ $sb.netease_playlist_id }}"></meting-js>
+    </div>
+
     {{- else if eq $type "wechat" }}
     <div class="card-title"><i class="card-title-label {{ $w.icon | default "ri-links-line" }}"></i><span>{{ $w.title | default "微信" }}</span></div>
     <div class="card-content">

@@ -902,3 +902,70 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   body { padding-top: 56px !important; }
   .banner { margin-top: 0 !important; }
 }
+
+/* ================= 移动端：显示「音乐播放」与「最新评论」两个组件 ================= */
+@media (max-width: 1024px) {
+  .section .columns .column-right {
+    display: block !important;
+    order: 3 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+    top: auto !important;
+    padding: 0 !important;
+    margin: .9rem 0 0 !important;
+  }
+  /* 右栏只保留这两个 widget */
+  .section .columns .column-right .card.widget { display: none !important; }
+  .section .columns .column-right .card.widget.music,
+  .section .columns .column-right .card.widget.recent_comments { display: block !important; }
+
+  /* 音乐卡：给播放器留够高度，别被压扁 */
+  .section .columns .column-right .card.widget.music .card-content,
+  .section .columns .column-right .card.widget.music > div { min-height: 96px; }
+  .section .columns .column-right .card.widget.music meting-js,
+  .section .columns .column-right .card.widget.music .aplayer { width: 100% !important; }
+  .section .columns .column-right .card.widget.music .aplayer { margin: .2rem 0 .1rem !important; }
+  .section .columns .column-right .card.widget.music .aplayer .aplayer-info { padding: .5rem .2rem 0 !important; }
+
+  /* 最新评论：手机上两行省略 */
+  .section .columns .column-right .card.widget.recent_comments .list .item { padding: .45rem 0; }
+  .section .columns .column-right .card.widget.recent_comments .list .item .text { font-size: .82rem; }
+}
+
+/* 移动端搬到页底的组件：撑满容器宽度 */
+@media (max-width: 1024px) {
+  .mobile-profile-wrap .card.widget.music,
+  .mobile-profile-wrap .card.widget.recent_comments { width: 100% !important; }
+  .mobile-profile-wrap .card.widget.music meting-js { display: block; width: 100%; }
+}
+
+/* 搬到底部的音乐/评论卡：补底色与文字色（脱离 .section 后样式丢失） */
+@media (max-width: 1024px) {
+  .mobile-profile-wrap .card.widget.music,
+  .mobile-profile-wrap .card.widget.recent_comments {
+    background: linear-gradient(180deg, #ffffff 0%, #f2f6fa 100%) !important;
+    color: #1f1f1f !important;
+    border: 1px solid rgba(31, 31, 31, .12) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(31, 31, 31, .08) !important;
+    padding: .95rem 1.05rem !important;
+  }
+  .mobile-profile-wrap .card.widget.music .card-title,
+  .mobile-profile-wrap .card.widget.recent_comments .card-title { color: #16323f !important; }
+  .mobile-profile-wrap .card.widget.recent_comments .list .item,
+  .mobile-profile-wrap .card.widget.recent_comments .list .item * { color: #3d4a55 !important; }
+  .mobile-profile-wrap .card.widget.recent_comments .list .item .name { color: var(--theme) !important; }
+
+  html.night .mobile-profile-wrap .card.widget.music,
+  html.night .mobile-profile-wrap .card.widget.recent_comments {
+    background: linear-gradient(180deg, #1a1f29 0%, #141821 100%) !important;
+    color: #e6e9ef !important;
+    border-color: rgba(255, 255, 255, .12) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45) !important;
+  }
+  html.night .mobile-profile-wrap .card.widget.music .card-title,
+  html.night .mobile-profile-wrap .card.widget.recent_comments .card-title { color: #eef2f7 !important; }
+  html.night .mobile-profile-wrap .card.widget.recent_comments .list .item,
+  html.night .mobile-profile-wrap .card.widget.recent_comments .list .item * { color: #b6bfcc !important; }
+}

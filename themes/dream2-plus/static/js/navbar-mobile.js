@@ -48,3 +48,20 @@
     if (e.target.closest && e.target.closest('.navbar-slideicon')) setHidden(false);
   });
 })();
+
+
+
+
+/* 移动端：把「音乐播放」与「最新评论」搬到页面底部（作者卡下方），避免右栏 fixed 定位导致高度为 0 */
+(function moveMobileWidgets() {
+  if (window.innerWidth > 1024) return;
+  var host = document.querySelector('.mobile-profile-wrap');
+  if (!host) return;
+  ['music', 'recent_comments'].forEach(function (type) {
+    var el = document.querySelector('.card.widget.' + type);
+    if (!el) return;
+    el.classList.remove('is-hidden', 'is-hidden-all');
+    el.style.cssText = 'display:block;position:static;width:100%;height:auto;margin:.9rem 0 0;';
+    host.appendChild(el);
+  });
+})();
