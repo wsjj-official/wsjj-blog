@@ -1,0 +1,27 @@
+{{- $d := site.Data.dream2plus -}}
+{{- $sb := $d.sidebar -}}
+<div class="card widget profile mobile-profile">
+  <div class="card-content">
+    <div class="profile-header">
+      <img class="avatar" src="{{ site.Params.avatar | relURL }}" alt="{{ site.Params.author }}" width="56" height="56">
+      <div class="info">
+        <p class="name">{{ site.Params.author }}</p>
+        <p class="motto">{{ $sb.color_character }}</p>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="stat"><strong>{{ len (where site.RegularPages "Section" "archives") }}</strong><span>文章</span></div>
+      <div class="stat"><strong>{{ len site.Taxonomies.categories }}</strong><span>分类</span></div>
+      <div class="stat"><strong>{{ len site.Taxonomies.tags }}</strong><span>标签</span></div>
+    </div>
+    <div class="profile-links">
+      {{- range $sb.custom_options }}
+      <a href="{{ .url }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="noopener nofollow"><i class="{{ .icon }}"></i></a>
+      {{- end }}
+    </div>
+    {{- with $sb.profile_theme_button }}
+    {{- $pairs := split . "|" }}
+    <a class="button is-fullwidth is-link is-rounded" href="{{ index $pairs 1 }}" target="_blank" rel="noopener">{{ index $pairs 0 }}</a>
+    {{- end }}
+  </div>
+</div>
