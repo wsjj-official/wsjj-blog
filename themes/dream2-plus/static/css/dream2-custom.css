@@ -847,3 +847,35 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   .main-content.article table, .main-content.article pre { display: block; overflow-x: auto; max-width: 100%; }
   .post-header .details .title { white-space: normal !important; }
 }
+
+/* ================= 移动端 v4：抽屉修高 + 作者卡内边距 + 导航动画兜底 ================= */
+@media (max-width: 1024px) {
+  /* header 不能裁剪抽屉 */
+  header.navbar { overflow: visible !important; }
+
+  /* 抽屉：整屏高度、可滚动、层级在导航之上 */
+  .navbar-slideout {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    width: min(82vw, 320px) !important;
+    max-width: 320px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    z-index: 1200 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .navbar-slideout-wrap { height: auto !important; min-height: 100%; padding: 1rem .95rem 2rem; }
+  .navbar-mask { z-index: 1100 !important; }
+
+  /* 作者卡：头像与按钮不要贴边 */
+  .mobile-profile { padding: 1.05rem 1.15rem !important; }
+  .mobile-profile .profile-header { gap: .85rem; padding-left: .1rem; }
+  .mobile-profile .profile-header .avatar { margin-left: 0; }
+  .mobile-profile .profile-links { gap: 1.1rem; margin: .55rem 0 .7rem; }
+  .mobile-profile .button { margin: .35rem 0 .1rem !important; max-width: calc(100% - 1rem); margin-left: auto !important; margin-right: auto !important; }
+  .mobile-profile .profile-stats { padding: 0 .3rem; }
+}

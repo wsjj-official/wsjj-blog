@@ -194,6 +194,8 @@
     }
     window.__d2Nav = { onScroll: onScroll, setHidden: setHidden, isMobile: isMobile };
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    if (document.documentElement) document.documentElement.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   })();
 
@@ -276,6 +278,8 @@
 
     window.__d2Nav = { onScroll: onScroll, setHidden: setHidden, isMobile: isMobile };
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    if (document.documentElement) document.documentElement.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('touchmove', onScroll, { passive: true });
 
     document.addEventListener('click', function (e) {
