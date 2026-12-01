@@ -994,3 +994,12 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
 #twikoo .tk-row.actions > .tk-send { order: 4; margin: 0 !important; }
 #twikoo .tk-row.actions .tk-word-count,
 #twikoo .tk-row.actions .tk-submit-action-icon { margin: 0 !important; }
+
+/* 桌面端：表情按钮右移，与评论输入框左边线对齐（实测差 54px） */
+@media (min-width: 1025px) {
+  #twikoo .tk-row.actions > .tk-row-actions-start {
+    margin-left: 54px !important;
+    margin-right: auto !important;
+  }
+  #twikoo .tk-row.actions > .tk-row-actions-start .tk-submit-action-icon { margin-left: 0 !important; }
+}
