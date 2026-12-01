@@ -693,6 +693,7 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
 
 /* ================= 移动端作者卡 ================= */
 .mobile-profile { display: none; }
+.mobile-profile-wrap { display: none; }
 
 @media (max-width: 1024px) {
   .mobile-profile { display: block !important; margin: 1rem 0 0 !important; }
@@ -719,4 +720,10 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   }
   html.night .navbar-slideout { background: #161a22 !important; }
   .navbar-slideout-wrap { min-height: 100%; }
+}
+
+
+@media (max-width: 1024px) {
+  .mobile-profile-wrap { display: block !important; margin: .4rem 0 1rem; }
+  .mobile-profile-wrap .mobile-profile { margin: 0 !important; }
 }
