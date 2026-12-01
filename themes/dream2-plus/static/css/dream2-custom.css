@@ -727,3 +727,32 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   .mobile-profile-wrap { display: block !important; margin: .4rem 0 1rem; }
   .mobile-profile-wrap .mobile-profile { margin: 0 !important; }
 }
+
+/* ===== 移动端作者卡：明确底色/文字色，暗色模式下也看得清 ===== */
+@media (max-width: 1024px) {
+  .mobile-profile-wrap .mobile-profile,
+  .mobile-profile {
+    background: #ffffff !important;
+    color: #1f1f1f !important;
+    border: 1px solid rgba(31, 31, 31, .10) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  }
+  .mobile-profile .name,
+  .mobile-profile .motto,
+  .mobile-profile .profile-stats .stat,
+  .mobile-profile .profile-stats strong,
+  .mobile-profile .profile-links a { color: inherit !important; }
+  .mobile-profile .profile-links a { opacity: .8; }
+  .mobile-profile .motto { opacity: .66; }
+
+  html.night .mobile-profile-wrap .mobile-profile,
+  html.night .mobile-profile {
+    background: #161a22 !important;
+    color: #e6e9ef !important;
+    border-color: rgba(255, 255, 255, .12) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  }
+  html.night .mobile-profile .motto { color: #b6bfcc !important; }
+  html.night .mobile-profile .profile-stats .stat span { color: #9aa4b2 !important; }
+}
