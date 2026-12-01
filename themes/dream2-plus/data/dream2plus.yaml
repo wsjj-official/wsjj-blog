@@ -197,9 +197,6 @@ sidebar:
   - type: toc
     position: left
     hide: is-not-hidden
-  - type: music
-    position: right
-    hide: is-not-hidden
   - type: wechat
     position: right
     hide: is-not-hidden

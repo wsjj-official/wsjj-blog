@@ -756,3 +756,94 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   html.night .mobile-profile .motto { color: #b6bfcc !important; }
   html.night .mobile-profile .profile-stats .stat span { color: #9aa4b2 !important; }
 }
+
+/* ================= 移动端 v3：导航居中 + 滚动自动隐藏 + 作者卡高对比 ================= */
+@media (max-width: 1024px) {
+  /* 顶栏：汉堡 | 居中的站名 | 搜索 */
+  .navbar-above { position: relative; }
+  .navbar-above .container {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between !important;
+    min-height: 56px;
+    padding: 0 .8rem !important;
+  }
+  .navbar-above .container .logo-title {
+    position: absolute !important;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0 !important;
+    max-width: 58%;
+    display: flex;
+    justify-content: center;
+  }
+  .navbar-above .container .logo-title img,
+  .navbar-above .container .logo-title .logo-img,
+  .navbar-above .container .logo-title .logo-img-dark {
+    height: 26px !important;
+    width: auto;
+    margin: 0 auto;
+  }
+  .navbar-above .container .navbar-slideicon { flex: 0 0 auto; }
+  .navbar-above .container .navbar-searchicon { flex: 0 0 auto; margin-left: auto; }
+
+  /* 滚动隐藏：下滑收起、上划弹出、点屏幕弹出 */
+  header.navbar { transition: transform .28s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+  header.navbar.navbar-auto-hidden { transform: translateY(-100%); }
+}
+
+/* 移动端作者卡：白天也拉开层次（渐变底 + 主题色描边 + 阴影） */
+@media (max-width: 1024px) {
+  .mobile-profile {
+    background: linear-gradient(180deg, #ffffff 0%, #f2f6fa 100%) !important;
+    border: 1px solid rgba(31, 31, 31, .12) !important;
+    box-shadow: 0 8px 24px rgba(31, 31, 31, .08) !important;
+  }
+  .mobile-profile .profile-header .name { color: #16323f !important; }
+  .mobile-profile .profile-header .motto { color: #5b6b7a !important; opacity: 1 !important; }
+  .mobile-profile .profile-stats .stat strong { color: var(--theme) !important; }
+  .mobile-profile .profile-stats .stat span { color: #6b7a88 !important; }
+  .mobile-profile .profile-links a { color: #48606f !important; opacity: 1; }
+  .mobile-profile .button.is-link { box-shadow: 0 6px 16px rgba(80, 191, 255, .35); }
+
+  html.night .mobile-profile {
+    background: linear-gradient(180deg, #1a1f29 0%, #141821 100%) !important;
+    border-color: rgba(255, 255, 255, .12) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45) !important;
+  }
+  html.night .mobile-profile .profile-header .name { color: #eef2f7 !important; }
+  html.night .mobile-profile .profile-header .motto { color: #aab4c2 !important; }
+  html.night .mobile-profile .profile-stats .stat span { color: #8d98a7 !important; }
+  html.night .mobile-profile .profile-links a { color: #b9c4d1 !important; }
+}
+
+/* 移动端搜索图标：桌面用输入框，手机用图标进搜索页 */
+.navbar-searchicon { display: none; }
+@media (max-width: 1024px) {
+  .navbar-above .container .navbar-searchicon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    margin-left: auto;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    order: 3;
+  }
+  .navbar-above .container .navbar-slideicon { order: 1; }
+  .navbar-above .container .logo-title { order: 2; }
+}
+
+/* 文章正文在手机上别被裁：允许换行、去掉横向滚动 */
+@media (max-width: 1024px) {
+  .card, .card-content, .main-content, .main-content.article,
+  .post-header, .post-header .details { max-width: 100% !important; min-width: 0 !important; }
+  .main-content.article, .main-content.article p, .main-content.article li,
+  .main-content.article h1, .main-content.article h2, .main-content.article h3 {
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  .main-content.article table, .main-content.article pre { display: block; overflow-x: auto; max-width: 100%; }
+  .post-header .details .title { white-space: normal !important; }
+}

@@ -192,6 +192,7 @@
       heads.forEach(function (h, i) { if (h.offsetTop <= y) idx = i; });
       links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
     }
+    window.__d2Nav = { onScroll: onScroll, setHidden: setHidden, isMobile: isMobile };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   })();
@@ -247,6 +248,44 @@
     document.body.classList.toggle('nav-open', opened);
   });
   if (mask) mask.addEventListener('click', closeSlide);
+
+  /* ---------- 移动端导航：下滑收起 / 上划弹出 / 点屏幕弹出 ---------- */
+  (function () {
+    var navbar = document.querySelector('header.navbar');
+    if (!navbar) return;
+    var lastY = window.pageYOffset || 0;
+    var hidden = false;
+
+    function isMobile() { return window.innerWidth <= 1024; }
+
+    function setHidden(v) {
+      v = !!v;
+      if (v === hidden) return;
+      hidden = v;
+      navbar.classList.toggle('navbar-auto-hidden', v);
+    }
+
+    function onScroll() {
+      var y = window.pageYOffset || window.scrollTop || document.documentElement.scrollTop || 0;
+      if (!isMobile()) { setHidden(false); lastY = y; return; }
+      var delta = y - lastY;
+      if (delta > 4 && y > 60) setHidden(true);
+      else if (delta < -4) setHidden(false);
+      lastY = y;
+    }
+
+    window.__d2Nav = { onScroll: onScroll, setHidden: setHidden, isMobile: isMobile };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('touchmove', onScroll, { passive: true });
+
+    document.addEventListener('click', function (e) {
+      if (!isMobile()) return;
+      if (e.target.closest && e.target.closest('header.navbar')) return;
+      setHidden(false);
+    });
+
+    window.addEventListener('resize', function () { if (!isMobile()) setHidden(false); });
+  })();
 
   /* ---------- 回到顶部 ---------- */
   var btt = document.getElementById('back-to-top');
