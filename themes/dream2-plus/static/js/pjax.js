@@ -49,10 +49,6 @@
 
   /* 换页后重新绑定：评论、代码复制、分享、目录高亮、导航选中态 */
   function rebind() {
-    // 去重：新页面可能又渲染了一个音乐卡，只保留常驻容器里那一个
-    qa('.card.widget.music').forEach(function (el) {
-      if (!el.closest('#persist-music')) el.remove();
-    });
 
     // 移动端：把最新评论搬到作者卡下方
     if (window.innerWidth <= 1024) {
@@ -133,12 +129,28 @@
     var curShell = q(SHELL);
     if (!nextShell || !curShell) { location.href = url; return; }
 
-    curShell.innerHTML = nextShell.innerHTML;
+    // 只替换「主内容」和「左栏」，右栏（音乐播放器所在）完全不动，避免 Meting 重新初始化
+    var nextMain = nextShell.querySelector('.column-main');
+    var curMain = curShell.querySelector('.column-main');
+    if (nextMain && curMain) curMain.replaceWith(nextMain);
+
+    var nextLeft = nextShell.querySelector('.column-left');
+    var curLeft = curShell.querySelector('.column-left');
+    if (nextLeft && curLeft) curLeft.replaceWith(nextLeft);
+
+    // 横幅只在首页有
+    var nextBanner = nextShell.querySelector('.banner');
+    var curBanner = curShell.querySelector('.banner');
+    if (nextBanner) {
+      if (curBanner) curBanner.replaceWith(nextBanner);
+      else curShell.insertBefore(nextBanner, curShell.firstChild);
+    } else if (curBanner) {
+      curBanner.remove();
+    }
 
     var nextTitle = doc.querySelector('title');
     if (nextTitle) document.title = nextTitle.textContent;
 
-    // 同步 body 上的主题类等（首页有 banner、文章页没有）
     if (push) history.pushState({ pjax: 1 }, '', url);
 
     window.scrollTo(0, 0);
@@ -172,5 +184,12 @@
     navigate(location.href, false);
   });
 
-  window.addEventListener('load', function () { rebind(); });
+  // 给音乐卡打标记：换页时保留这一个 DOM 节点（播放不中断）
+  function markMusic() {
+    var card = document.querySelector('.card.widget.music');
+    if (card) card.setAttribute('data-persist', '1');
+  }
+  markMusic();
+
+  window.addEventListener('load', function () { markMusic(); rebind(); });
 })();

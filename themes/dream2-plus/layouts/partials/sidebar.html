@@ -3,6 +3,10 @@
 {{- $pos := .pos -}}
 {{- $page := .page -}}
 {{- $items := where $sb.sidebar_show "position" $pos -}}
+{{- /* 目录只在有目录的文章页出现，首页/列表页不生成这个卡片 */ -}}
+{{- if not (and $page.IsPage (gt (len $page.TableOfContents) 60)) -}}
+  {{- $items = where $items "type" "!=" "toc" -}}
+{{- end -}}
 {{- $all := len $sb.sidebar_show -}}
 <aside class="column column-side column-{{ $pos }} {{ if eq $pos "left" }}{{ $d.basic_style.left_sidebar_sticky | default "top" }}-sticky{{ else }}{{ $d.basic_style.right_sidebar_sticky | default "bottom" }}-sticky{{ end }} fixed">
   {{- range $i, $w := $items }}

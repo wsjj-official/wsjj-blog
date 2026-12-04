@@ -57,7 +57,7 @@
   if (window.innerWidth > 1024) return;
   var host = document.querySelector('.mobile-profile-wrap');
   if (!host) return;
-  ['recent_comments'].forEach(function (type) {
+  ['music', 'recent_comments'].forEach(function (type) {
     var el = document.querySelector('.card.widget.' + type);
     if (!el) return;
     el.classList.remove('is-hidden', 'is-hidden-all');
