@@ -260,7 +260,6 @@ html.night #twikoo textarea, html.night #twikoo input { background: #232734 !imp
 .toc-content a.active { color: var(--theme); font-weight: 600; }
 .toc-content ul ul { padding-left: .9rem; }
 
- to { transform: rotate(360deg); } }
 /* 页脚：徽章作为最后一个 li，靠右浮动（与主题一致） */
 .footer-container > li.footer-badges { float: right; display: inline-flex; align-items: center; gap: .6rem; }
 .footer-container > li.footer-badges img { display: block; }
@@ -461,7 +460,7 @@ html body #waifu-canvas { bottom: 0 !important; }
   transform: translateX(-102%);
   transition: transform .28s cubic-bezier(.22,.61,.36,1);
 }
-.navbar-slideout.open { transform: translateX(0); }
+.navbar-slideout.active { transform: translateX(0); }
 .navbar-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .28s; z-index: 999; }
 .navbar-mask.open { opacity: 1; pointer-events: auto; }
 body.nav-open { overflow: hidden; }
@@ -666,7 +665,7 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
 @media (max-width: 1024px) {
   /* 抽屉：#waifu 之类 fixed 覆盖不到，直接强开 */
   .navbar-slideout { transform: translateX(-102%); transition: transform .28s ease; }
-  .navbar-slideout.open { transform: translateX(0) !important; }
+  .navbar-slideout.active { transform: translateX(0) !important; }
 
   /* 抽屉里的「导航」面板原来是 flex 横排，改成竖排 */
   .navbar-slideout-menu .link.panel { display: block !important; }
@@ -1004,3 +1003,25 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   #twikoo .tk-row.actions > .tk-row-actions-start .tk-submit-action-icon { margin-left: 0 !important; }
 }
 
+
+
+/* ===== 轮播兜底：PJAX 换页后未及时初始化时不出现空白 ===== */
+html.loaded .card.widget.swiper .swiper-wrapper { opacity: 1; }
+.card.widget.swiper .swiper-slide { background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; }
+.card.widget.swiper { overflow: hidden; }
+
+/* 轮播：消除 10px 间距造成的白缝 */
+.card.widget.swiper .swiper-slide { margin-right: 0 !important; }
+.card.widget.swiper .swiper-wrapper { width: 100% !important; }
+
+/* 轮播幻灯片铺满容器，彻底消除左右白缝 */
+.card.widget.swiper .swiper-slide {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 轮播卡自身的内边距会在左右露出白边，去掉并让图片铺满 */
+.card.widget.swiper { padding: 0 !important; border-radius: 10px; }
+.card.widget.swiper .swiper-wrapper,
+.card.widget.swiper .swiper-slide { border-radius: inherit; }

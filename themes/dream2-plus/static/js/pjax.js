@@ -48,7 +48,42 @@
   }
 
   /* 换页后重新绑定：评论、代码复制、分享、目录高亮、导航选中态 */
+  function closeDrawer() {
+    var so = q('.navbar-slideout');
+    var mask = q('.navbar-mask');
+    if (so) so.classList.remove('active');
+    if (mask) mask.classList.remove('active', 'slideout');
+    document.documentElement.classList.remove('disable-scroll');
+    document.body.style.overflow = '';
+  }
+
+  function initSwiper() {
+    var el = q('.card.widget.swiper');
+    if (!el || !window.Swiper) return;
+    // 已有实例：直接把间距改 0 再刷新，避免出现白色缝隙
+    if (el.swiper && el.swiper.params) {
+      try {
+        el.swiper.params.spaceBetween = 0;
+        el.swiper.params.autoplay = { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true };
+        el.swiper.update();
+        el.classList.add('swiper-ready');
+        return;
+      } catch (e) {}
+    }
+    try {
+      new window.Swiper('.card.widget.swiper', {
+        loop: true, parallax: true, effect: 'slide', spaceBetween: 0, speed: 600,
+        autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+      });
+      el.classList.add('swiper-ready');
+    } catch (e) {}
+  }
+
   function rebind() {
+    closeDrawer();
+    initSwiper();
 
     // 移动端：把最新评论搬到作者卡下方
     if (window.innerWidth <= 1024) {
@@ -177,6 +212,7 @@
     var url = (a.hostname === location.hostname) ? a.href : (a.pathname + a.search + a.hash);
     if (url.split('#')[0] === location.href.split('#')[0]) return;   // 同页锚点
     e.preventDefault();
+    closeDrawer();
     navigate(url, true);
   });
 
