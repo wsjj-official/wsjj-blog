@@ -8,7 +8,8 @@
   html {
     --theme: {{ $style.theme_color | default "#50bfff" }};
     --pjax-animation-bg-alpha: 1;
-    {{- if $style.cursor }}
+    {{- $cursorOn := $d.post.cursor | default $style.cursor | default true -}}
+    {{- if ne (printf "%v" $cursorOn) "false" }}
     --cursor-default: url(/assets/cursor/breeze/Arrow.cur), auto;
     --cursor-pointer: url(/assets/cursor/breeze/Hand.cur), pointer;
     --cursor-text: url(/assets/cursor/breeze/IBeam.cur), auto;
