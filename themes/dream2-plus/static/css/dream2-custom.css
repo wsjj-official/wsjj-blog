@@ -1003,3 +1003,44 @@ html.night .pjax-animation-container { background-color: #0f1319 !important; }
   }
   #twikoo .tk-row.actions > .tk-row-actions-start .tk-submit-action-icon { margin-left: 0 !important; }
 }
+
+/* ================= 常驻音乐播放器（PJAX 跳转不中断） ================= */
+#persist-music {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  z-index: 900;
+  display: none;
+}
+#persist-music.ready { display: block; }
+#persist-music .card.widget.music {
+  margin: 0 !important;
+  background: rgba(255, 255, 255, .92) !important;
+  color: #1f1f1f !important;
+  border: 1px solid rgba(31, 31, 31, .12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18) !important;
+  backdrop-filter: blur(8px);
+  padding: .7rem .85rem !important;
+}
+html.night #persist-music .card.widget.music {
+  background: rgba(22, 26, 34, .94) !important;
+  color: #e6e9ef !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+#persist-music .card.widget.music .card-title { display: none; }
+#persist-music .card.widget.music .aplayer { margin: 0 !important; background: transparent !important; }
+#persist-music .card.widget.music .aplayer .aplayer-info { border: 0 !important; margin: 0 !important; }
+
+/* 手机上放到底部整条 */
+@media (max-width: 1024px) {
+  #persist-music {
+    right: 0; bottom: 0; left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 .5rem calc(.5rem + env(safe-area-inset-bottom, 0));
+  }
+  #persist-music .card.widget.music { border-radius: 12px 12px 0 0 !important; }
+}

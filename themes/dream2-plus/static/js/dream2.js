@@ -296,6 +296,17 @@
     }
   });
 
+  /* ---------- 音乐播放器：搬到常驻容器，配合 PJAX 不中断 ---------- */
+  (function () {
+    var host = document.getElementById('persist-music');
+    var card = document.querySelector('.card.widget.music');
+    if (!host || !card) return;
+    card.classList.remove('is-hidden', 'is-hidden-all');
+    card.style.cssText = 'display:block;';
+    host.appendChild(card);
+    host.classList.add('ready');
+  })();
+
   /* ---------- 音乐播放器 ---------- */
   var ap = document.getElementById('dream-aplayer');
   if (ap && window.APlayer && window.Meting) {

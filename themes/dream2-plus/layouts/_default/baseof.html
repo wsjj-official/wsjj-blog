@@ -8,6 +8,7 @@
 <body>
   {{ partial "theme-config.html" . }}
   {{ partial "navbar.html" . }}
+  <div id="pjax-shell">
   {{- if and .IsHome (ne (printf "%v" $style.enable_banner) "false") }}
   {{ partial "banner.html" . }}
   {{- end }}
@@ -22,6 +23,8 @@
       </div>
     </div>
   </section>
+  </div>
+  <div id="persist-music"></div>
   <div class="container mobile-profile-wrap">{{ partial "profile-mobile.html" . }}</div>
   {{ partial "actions.html" . }}
   {{ partial "footer.html" . }}
