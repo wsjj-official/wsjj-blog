@@ -82,6 +82,8 @@
   }
 
   function rebind() {
+    window.__pjaxCount = (window.__pjaxCount || 0) + 1;
+    window.__pjaxPath = location.pathname;
     closeDrawer();
     initSwiper();
 
@@ -150,12 +152,18 @@
       window.__d2Toc.bind();
     }
 
-    // 导航选中态
+    // 导航选中态：主题用的是 .current（含下划线动画）
     var here = location.pathname.replace(/\/+$/, '') || '/';
-    qa('.navbar-nav a.item').forEach(function (a) {
-      var href = (a.getAttribute('href') || '').replace(/\/+$/, '') || '/';
-      a.classList.toggle('active', href === here || (here !== '/' && href !== '/' && here.indexOf(href) === 0));
-    });
+    var markCurrent = function (links) {
+      links.forEach(function (a) {
+        var href = (a.getAttribute('href') || '').replace(/\/+$/, '');
+        var hit = (href === '' && here === '/') ||
+                  (href !== '' && (here === href || here.indexOf(href + '/') === 0));
+        a.classList.toggle('current', hit);
+      });
+    };
+    markCurrent(qa('.navbar-nav .item'));
+    markCurrent(qa('.navbar-slideout-menu a.item'));
   }
 
   function swap(html, url, push) {
@@ -169,9 +177,16 @@
     var curMain = curShell.querySelector('.column-main');
     if (nextMain && curMain) curMain.replaceWith(nextMain);
 
-    var nextLeft = nextShell.querySelector('.column-left');
+    // 左栏不整体替换：主题脚本会把右栏小组件（含音乐播放器）移到左栏，
+    // 整体替换会销毁播放器。这里只更新与页面相关的「目录」卡。
     var curLeft = curShell.querySelector('.column-left');
-    if (nextLeft && curLeft) curLeft.replaceWith(nextLeft);
+    if (curLeft) {
+      var oldToc = curLeft.querySelector('.card.widget.toc');
+      var newToc = nextShell.querySelector('.card.widget.toc');
+      if (newToc && oldToc) oldToc.replaceWith(newToc);
+      else if (newToc && !oldToc) curLeft.insertBefore(newToc, curLeft.firstChild);
+      else if (!newToc && oldToc) oldToc.remove();
+    }
 
     // 横幅只在首页有
     var nextBanner = nextShell.querySelector('.banner');
