@@ -142,3 +142,7 @@
       url: "https://blogscn.fun/"
       logo: "https://photo.xiangming.site/img/blogscn_icon.png"
       description: "致敬还在写博客的我们"
+    - name: "海拥"
+      url: "https://haiyong.site/"
+      logo: "https://haiyong.site/favicon.png"
+      description: "写代码，做小游戏，也收集好用的工具"
