@@ -52,7 +52,7 @@ docker pull imaegoo/twikoo:latest
 ### 2.运行`Twikoo`镜像
 
 ```shell
-docker run --name twikoo -e TWIKOO_THROTTLE=1000 -p 8080:8080 -v ${PWD}/data:/app/data -d imaegoo/twikoo:latest
+docker run --name twikoo --restart=always -e TWIKOO_THROTTLE=1000 -p 8080:8080 -v ${PWD}/data:/app/data -d imaegoo/twikoo:latest
 ```
 
 以下是参数的详情
