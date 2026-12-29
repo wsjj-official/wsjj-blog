@@ -52,7 +52,7 @@ docker pull imaegoo/twikoo:latest
 ### 2.运行`Twikoo`镜像
 
 ```shell
-docker run --name twikoo --restart=always -e TWIKOO_THROTTLE=1000 -p 8080:8080 -v ${PWD}/data:/app/data -d imaegoo/twikoo:latest
+docker run --name twikoo --restart=unless-stopped -e TWIKOO_THROTTLE=1000 -p 8080:8080 -v ${PWD}/data:/app/data -d imaegoo/twikoo:latest
 ```
 
 以下是参数的详情
@@ -60,6 +60,7 @@ docker run --name twikoo --restart=always -e TWIKOO_THROTTLE=1000 -p 8080:8080 -
 |  参数  |                说明                |
 | :----: | :--------------------------------: |
 | --name |            指定容器名字            |
+| `--restart=unless-stopped` | 容器退出时自动重启。主机重启后，容器会随 Docker 服务启动。如果手动停止了容器，重启主机后它仍会保持停止状态。 |
 |   -e   |            传递环境参数            |
 |   -p   | 映射容器内部8080端口到外部8080端口 |
 |   -v   |            持久数据挂载            |
